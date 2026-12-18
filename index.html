@@ -3,25 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Videochat — Yangi yil</title>
+<title>Videochat</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.7/dist/livekit-client.umd.min.js"></script>
 <style>
   :root {
-    --bg: #17212b;
-    --card: #232e3c;
-    --card-hover: #2b3849;
-    --fg: #ffffff;
-    --muted: #7f91a4;
-    --accent: #3ea6ff;
-    --accent-glow: rgba(62, 166, 255, 0.35);
-    --btn-dark: #22303f;
-    --danger: #8e3b3b;
-    --warn: #d9822b;
-    --ok: #2ea043;
-    --rec: #e53935;
-    --gold: #f5b942;
-    --border: rgba(255, 255, 255, 0.06);
+    --bg: #0f1620;
+    --surface: #17212f;
+    --card: #1c2838;
+    --card-hover: #243347;
+    --fg: #f3f6fa;
+    --muted: #8b9bb0;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.18);
+    --btn-dark: #233144;
+    --danger: #b93838;
+    --rec: #ef4444;
+    --gold: #eab308;
+    --border: rgba(255, 255, 255, 0.08);
   }
 
   * {
@@ -34,10 +33,7 @@
     width: 100%;
     height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background:
-      radial-gradient(circle at 12% 0%, rgba(46, 196, 182, 0.12), transparent 40%),
-      radial-gradient(circle at 88% 6%, rgba(245, 185, 66, 0.12), transparent 38%),
-      var(--bg);
+    background: var(--bg);
     color: var(--fg);
     overflow: hidden;
   }
@@ -45,80 +41,42 @@
   body {
     display: flex;
     flex-direction: column;
-    position: relative;
-  }
-
-  .garland-strip {
-    height: 4px;
-    width: 100%;
-    background: repeating-linear-gradient(
-      90deg,
-      #ff595e 0 10px,
-      #ffca3a 10px 20px,
-      #8ac926 20px 30px,
-      #3ea6ff 30px 40px
-    );
-    box-shadow: 0 0 10px rgba(245, 185, 66, 0.3);
-    flex-shrink: 0;
-    z-index: 35;
-  }
-
-  #snowCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 5;
-    opacity: 0.7;
-  }
-
-  body.no-snow #snowCanvas {
-    display: none;
   }
 
   #join {
-    padding: 24px;
+    padding: 26px 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     margin: auto;
     width: 100%;
     max-width: 380px;
-    background: var(--card);
-    border: 1px solid rgba(245, 185, 66, 0.22);
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    position: relative;
-    z-index: 10;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
   }
 
   #join h2 {
-    margin: 0;
+    margin: 0 0 4px 0;
     font-size: 21px;
     font-weight: 600;
     text-align: center;
-  }
-
-  .ny-subtitle {
-    margin: -4px 0 2px;
-    font-size: 12.5px;
-    text-align: center;
-    color: #ffd369;
+    letter-spacing: -0.01em;
   }
 
   input, select {
     padding: 13px 14px;
     font-size: 15px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    border: 1px solid var(--border);
     background: var(--bg);
     color: var(--fg);
     outline: none;
   }
 
   input:focus, select:focus {
-    border-color: var(--gold);
+    border-color: var(--accent);
   }
 
   input::placeholder {
@@ -127,13 +85,13 @@
 
   .role-badge-box {
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--bg);
-    border: 1px solid rgba(245, 185, 66, 0.18);
+    border: 1px solid var(--border);
     font-size: 13px;
     font-weight: 600;
     text-align: center;
-    color: #b7dfff;
+    color: #93c5fd;
   }
 
   button {
@@ -144,25 +102,25 @@
   }
 
   button:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
   }
 
   #joinBtn {
     padding: 13px;
     font-size: 15px;
     font-weight: 600;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #2b5278, #1f6f66);
+    border-radius: 12px;
+    background: var(--accent);
     color: #fff;
   }
 
   #joinBtn:hover {
-    filter: brightness(1.08);
+    background: #2563eb;
   }
 
   #status {
     min-height: 18px;
-    color: #ff8a8a;
+    color: #fca5a5;
     font-size: 13px;
     text-align: center;
     word-break: break-word;
@@ -174,17 +132,17 @@
     flex-direction: column;
     min-height: 0;
     height: 100%;
-    background: transparent;
+    background: var(--bg);
     position: relative;
-    z-index: 10;
   }
 
   #topbar {
     display: grid;
     grid-template-columns: 44px 1fr 44px;
     align-items: center;
-    padding: 10px 12px 6px;
-    background: transparent;
+    padding: 10px 14px 8px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
     flex-shrink: 0;
     position: relative;
     z-index: 30;
@@ -193,7 +151,7 @@
   .icon-top-btn {
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: 10px;
     background: transparent;
     color: var(--muted);
     font-size: 20px;
@@ -213,7 +171,7 @@
   }
 
   #roomTitle {
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 600;
     color: var(--fg);
     white-space: nowrap;
@@ -222,21 +180,21 @@
   }
 
   #participantCount {
-    font-size: 13px;
-    color: #ffd369;
+    font-size: 12.5px;
+    color: var(--muted);
     margin-top: 1px;
   }
 
   #menuDropdown {
     display: none;
     position: absolute;
-    top: 48px;
+    top: 52px;
     left: 14px;
-    min-width: 265px;
-    background: var(--card);
-    border: 1px solid rgba(245, 185, 66, 0.22);
-    border-radius: 12px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    min-width: 255px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
     padding: 6px;
     z-index: 50;
   }
@@ -253,7 +211,7 @@
     gap: 10px;
     width: 100%;
     padding: 10px 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     background: transparent;
     color: var(--fg);
     font-size: 13.5px;
@@ -265,7 +223,7 @@
   }
 
   .menu-item.recording-item {
-    color: #ff7b7b;
+    color: #f87171;
     font-weight: 600;
   }
 
@@ -281,13 +239,13 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 2px 14px 6px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: rgba(229, 57, 53, 0.15);
-    border: 1px solid rgba(229, 57, 53, 0.35);
-    color: #ff9e9e;
-    font-size: 12px;
+    margin: 8px 14px 2px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.32);
+    color: #fca5a5;
+    font-size: 12.5px;
     font-weight: 600;
     flex-shrink: 0;
   }
@@ -297,9 +255,9 @@
   }
 
   #recBanner.info-banner {
-    background: rgba(245, 185, 66, 0.14);
-    border-color: rgba(245, 185, 66, 0.35);
-    color: #ffe8a3;
+    background: var(--accent-soft);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #bfdbfe;
   }
 
   .rec-dot {
@@ -312,8 +270,8 @@
 
   .download-link-btn {
     padding: 3px 8px;
-    border-radius: 6px;
-    background: #2b5278;
+    border-radius: 7px;
+    background: var(--accent);
     color: #fff;
     font-size: 11.5px;
     text-decoration: none;
@@ -326,11 +284,11 @@
 
   #teacherPanel {
     display: none;
-    margin: 4px 14px 6px;
+    margin: 8px 14px 2px;
     padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--card);
-    border: 1px solid rgba(245, 185, 66, 0.3);
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
     flex-shrink: 0;
   }
 
@@ -355,8 +313,8 @@
   }
 
   .mini-btn {
-    padding: 6px 10px;
-    border-radius: 8px;
+    padding: 7px 11px;
+    border-radius: 9px;
     background: var(--btn-dark);
     color: var(--fg);
     font-size: 12px;
@@ -371,13 +329,14 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 8px 14px;
+    gap: 10px;
+    padding: 10px 14px;
     overflow-y: auto;
   }
 
   .tile {
     cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
 
   .tile.has-video {
@@ -385,23 +344,28 @@
     width: 100%;
     min-height: 220px;
     aspect-ratio: 16 / 10;
-    background: #0e141b;
-    border-radius: 12px;
+    background: #090e14;
+    border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--border);
     flex-shrink: 0;
   }
 
+  .tile.has-video.screen-active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45);
+  }
+
   .tile.has-video.speaking {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.32);
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.32);
   }
 
   .tile.has-video video {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: #090d12;
+    background: #070b10;
     display: block;
     cursor: zoom-in;
   }
@@ -426,10 +390,10 @@
   }
 
   .tile.video-off {
-    background: var(--card);
-    border-radius: 12px;
+    background: var(--surface);
+    border-radius: 14px;
     padding: 10px 14px;
-    border: 1px solid transparent;
+    border: 1px solid var(--border);
     flex-shrink: 0;
   }
 
@@ -438,11 +402,12 @@
   }
 
   .tile.video-off.speaking {
-    border-color: rgba(245, 185, 66, 0.55);
+    border-color: rgba(96, 165, 250, 0.7);
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.3);
   }
 
   .tile.video-off.hand-raised {
-    border-color: rgba(255, 193, 7, 0.55);
+    border-color: rgba(234, 179, 8, 0.55);
   }
 
   .tile.video-off video {
@@ -467,9 +432,9 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #5294e2;
+    background: #334155;
     color: #ffffff;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -509,12 +474,22 @@
     text-overflow: ellipsis;
   }
 
+  .screen-badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(59, 130, 246, 0.24);
+    color: #93c5fd;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
   .owner-badge {
     font-size: 11px;
     padding: 2px 7px;
     border-radius: 6px;
-    background: rgba(245, 185, 66, 0.22);
-    color: #ffd369;
+    background: rgba(234, 179, 8, 0.18);
+    color: #fde047;
     font-weight: 700;
     flex-shrink: 0;
   }
@@ -523,8 +498,8 @@
     font-size: 11px;
     padding: 2px 6px;
     border-radius: 6px;
-    background: rgba(62, 166, 255, 0.2);
-    color: #8ccaff;
+    background: rgba(148, 163, 184, 0.18);
+    color: #cbd5e1;
     font-weight: 600;
     flex-shrink: 0;
   }
@@ -533,16 +508,21 @@
     font-size: 11.5px;
     padding: 2px 7px;
     border-radius: 6px;
-    background: rgba(255, 193, 7, 0.2);
-    color: #ffd54f;
+    background: rgba(234, 179, 8, 0.2);
+    color: #facc15;
     font-weight: 600;
     flex-shrink: 0;
   }
 
   .status-text {
     font-size: 12.5px;
-    color: var(--accent);
+    color: var(--muted);
     margin-top: 2px;
+  }
+
+  .tile.speaking .status-text {
+    color: #60a5fa;
+    font-weight: 600;
   }
 
   .right-controls {
@@ -563,7 +543,7 @@
   }
 
   .mic-icon-right.unmuted {
-    color: var(--accent);
+    color: #60a5fa;
   }
 
   #videoLightbox {
@@ -597,16 +577,16 @@
     font-size: 14px;
     font-weight: 600;
     color: #fff;
-    background: rgba(23, 33, 43, 0.85);
+    background: rgba(23, 33, 47, 0.88);
     padding: 6px 12px;
-    border-radius: 8px;
+    border-radius: 10px;
   }
 
   #lightboxCloseBtn {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: rgba(35, 46, 60, 0.92);
+    background: var(--surface);
     color: #fff;
     font-size: 18px;
     display: flex;
@@ -628,7 +608,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border-radius: 10px;
+    border-radius: 12px;
   }
 
   #profileSheetBackdrop {
@@ -649,8 +629,8 @@
   #profileSheet {
     width: 100%;
     max-width: 340px;
-    background: var(--card);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 16px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
@@ -682,7 +662,7 @@
   .sheet-action-btn {
     width: 100%;
     padding: 11px 13px;
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--btn-dark);
     color: var(--fg);
     font-size: 14px;
@@ -698,21 +678,21 @@
   }
 
   .sheet-action-btn.allow-speak {
-    background: rgba(46, 160, 67, 0.22);
-    color: #8ce99a;
-    border: 1px solid rgba(46, 160, 67, 0.4);
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.35);
   }
 
   .sheet-action-btn.admin-btn {
-    background: rgba(245, 185, 66, 0.16);
-    color: #ffd369;
-    border: 1px solid rgba(245, 185, 66, 0.35);
+    background: rgba(234, 179, 8, 0.14);
+    color: #fde047;
+    border: 1px solid rgba(234, 179, 8, 0.32);
   }
 
   .sheet-action-btn.danger-btn {
-    background: rgba(142, 59, 59, 0.35);
-    color: #ffb8b8;
-    border: 1px solid rgba(229, 57, 53, 0.35);
+    background: rgba(185, 56, 56, 0.28);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
   }
 
   #controls {
@@ -720,9 +700,9 @@
     justify-content: space-around;
     align-items: flex-start;
     gap: 4px;
-    padding: 12px 10px calc(24px + env(safe-area-inset-bottom, 0px));
-    background: var(--bg);
-    border-top: 1px solid rgba(245, 185, 66, 0.12);
+    padding: 12px 10px calc(22px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
     flex-shrink: 0;
     position: relative;
     z-index: 20;
@@ -755,25 +735,22 @@
   }
 
   #micBtn {
-    background: radial-gradient(circle at 30% 30%, #45b6ff, #1c8adb);
-    box-shadow: 0 0 18px var(--accent-glow);
+    background: var(--accent);
+    box-shadow: 0 4px 16px var(--accent-soft);
   }
 
   #micBtn.active {
-    background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7);
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+    background: #2563eb;
   }
 
   #camBtn.active,
   #switchCamBtn.active,
   #screenBtn.active {
-    background: #2d5c8a;
-    box-shadow: 0 0 14px rgba(62, 166, 255, 0.35);
+    background: #1d4ed8;
   }
 
   #handBtn.active {
-    background: #9a6b00;
-    box-shadow: 0 0 14px rgba(255, 193, 7, 0.4);
+    background: #a16207;
   }
 
   #leaveBtn {
@@ -782,18 +759,14 @@
 
   .ctrl-label {
     font-size: 11px;
-    color: #d0dae5;
+    color: var(--muted);
     user-select: none;
   }
 </style>
 </head>
 <body>
-<div class="garland-strip"></div>
-<canvas id="snowCanvas"></canvas>
-
 <div id="join">
-  <h2>🎄 Videochat</h2>
-  <div class="ny-subtitle">Yangi yilingiz bilan!</div>
+  <h2>Videochat</h2>
   <input id="name" placeholder="Ism va familiyangiz">
   <input id="room" placeholder="Dars / xona nomi">
   <div class="role-badge-box" id="roleHintBox">🎓 Holat: O‘quvchi</div>
@@ -811,8 +784,6 @@
     <button id="expandBtn" class="icon-top-btn" type="button" title="Kattalashtirish">⤢</button>
 
     <div id="menuDropdown">
-      <button id="menuSnowBtn" class="menu-item" type="button">❄️ Qor yog‘ishi: Yoqilgan</button>
-      <div class="menu-divider"></div>
       <button id="menuRecBtn" class="menu-item staff-only" type="button">⏺️ Darsni yozishni boshlash</button>
       <button id="menuScreenRecBtn" class="menu-item staff-only" type="button">🖥️ Ekran yozishni to‘xtatish / boshlash</button>
       <button id="menuTeacherPanelBtn" class="menu-item staff-only" type="button">👑 O‘qituvchi va navbat paneli</button>
@@ -920,55 +891,6 @@ const $ = (id) => document.getElementById(id);
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
-// Yengil Yangi yil qor animatsiyasi
-const snowCanvas = $("snowCanvas");
-const snowCtx = snowCanvas.getContext("2d");
-let flakes = [];
-let snowEnabled = localStorage.getItem("vc_snow") !== "0";
-
-function resizeSnow() {
-  snowCanvas.width = window.innerWidth;
-  snowCanvas.height = window.innerHeight;
-  const count = Math.min(55, Math.max(22, Math.floor(window.innerWidth / 28)));
-  flakes = Array.from({ length: count }, () => ({
-    x: Math.random() * snowCanvas.width,
-    y: Math.random() * snowCanvas.height,
-    r: 1.2 + Math.random() * 2.4,
-    vy: 0.5 + Math.random() * 1.1,
-    vx: -0.35 + Math.random() * 0.7,
-    a: 0.35 + Math.random() * 0.55
-  }));
-}
-
-function tickSnow() {
-  if (snowEnabled && snowCtx) {
-    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    for (const f of flakes) {
-      f.y += f.vy;
-      f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
-      if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
-      if (f.x < 0) f.x = snowCanvas.width;
-      if (f.x > snowCanvas.width) f.x = 0;
-      snowCtx.beginPath();
-      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = `rgba(255,255,255,${f.a})`;
-      snowCtx.fill();
-    }
-  }
-  requestAnimationFrame(tickSnow);
-}
-
-function syncSnowState() {
-  document.body.classList.toggle("no-snow", !snowEnabled);
-  $("menuSnowBtn").textContent = snowEnabled ? "❄️ Qor yog‘ishi: Yoqilgan" : "❄️ Qor yog‘ishi: O‘chirilgan";
-  try { localStorage.setItem("vc_snow", snowEnabled ? "1" : "0"); } catch {}
-}
-
-resizeSnow();
-syncSnowState();
-tickSnow();
-window.addEventListener("resize", resizeSnow);
-
 const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
 const tgUserId = user && user.id != null ? String(user.id) : "";
 
@@ -1008,7 +930,7 @@ function playClickSound() {
     osc.frequency.setValueAtTime(680, now);
     osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
 
-    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.setValueAtTime(0.05, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
 
     osc.connect(gain);
@@ -1044,7 +966,7 @@ if (invitedRoom) {
 let room;
 let micEnabled = false;
 let camEnabled = false;
-let camFacingMode = "user"; // "user" = selfi/oldi kamera, "environment" = orqa kamera
+let camFacingMode = "user";
 let screenEnabled = false;
 let currentRoomName = "";
 
@@ -1055,6 +977,8 @@ const ownerIdentities = new Set();
 const adminsSet = new Set();
 const speakAllowedMap = new Map();
 const participantPhotoMap = new Map();
+const screenSharingSet = new Set();
+const speakingSet = new Set();
 let handQueue = [];
 let myHandRaised = false;
 let panelForceOpen = false;
@@ -1156,6 +1080,35 @@ function updateParticipantCount() {
   $("participantCount").textContent = total + (total === 1 ? " participant" : " participants");
 }
 
+function sortGridTiles() {
+  const grid = $("grid");
+  if (!grid) return;
+  const tiles = Array.from(grid.children);
+  if (tiles.length < 2) return;
+
+  const score = (tile) => {
+    const pid = tile.id.replace(/^t-/, "");
+    const isScreen = screenSharingSet.has(pid);
+    const isSpeaking = speakingSet.has(pid);
+    if (isScreen) return 0;   // Ekran ulashayotgan har doim 1-o‘rinda
+    if (isSpeaking) return 1; // Gapirayotgan odam keyingi o‘rinda
+    return 2;
+  };
+
+  tiles.sort((a, b) => score(a) - score(b));
+  tiles.forEach((tile) => grid.appendChild(tile));
+}
+
+function setScreenSharingState(pid, active) {
+  if (!pid) return;
+  if (active) screenSharingSet.add(pid);
+  else screenSharingSet.delete(pid);
+  const tile = document.getElementById("t-" + pid);
+  if (tile) tile.classList.toggle("screen-active", active);
+  refreshAllBadges();
+  sortGridTiles();
+}
+
 function broadcastState(extra = {}) {
   if (!room || !room.localParticipant) return;
   const lid = getLocalId();
@@ -1191,14 +1144,19 @@ function refreshAllBadges() {
     const isOwnerTile = isOwnerIdentity(pid);
     const isAdminTile = !isOwnerTile && adminsSet.has(pid);
     const canSpeakTile = isOwnerTile || isAdminTile || !!speakAllowedMap.get(pid);
+    const isScreenTile = screenSharingSet.has(pid);
+    const isSpeakingTile = speakingSet.has(pid);
     const qIdx = handQueue.indexOf(pid);
     const raised = qIdx !== -1;
 
+    tile.classList.toggle("screen-active", isScreenTile);
+    tile.classList.toggle("speaking", isSpeakingTile);
     tile.classList.toggle("hand-raised", raised && tile.classList.contains("video-off"));
 
     const badgeWrap = tile.querySelector(".badge-slot");
     if (badgeWrap) {
       let html = "";
+      if (isScreenTile) html += '<span class="screen-badge">🖥️ Ekran</span>';
       if (isOwnerTile) html += '<span class="owner-badge">👑 Owner</span>';
       else if (isAdminTile) html += '<span class="role-badge">🛡️ Admin</span>';
       else html += '<span class="role-badge">O‘quvchi</span>';
@@ -1208,10 +1166,16 @@ function refreshAllBadges() {
     }
 
     const st = tile.querySelector(".status-text");
-    if (st && !tile.classList.contains("speaking")) {
-      const roleTxt = isOwnerTile ? "Owner" : (isAdminTile ? "Admin" : "O‘quvchi");
-      const speakTxt = canSpeakTile ? "gapirish mumkin" : "ruxsat kutilmoqda";
-      st.textContent = roleTxt + " • " + speakTxt;
+    if (st) {
+      if (isSpeakingTile) {
+        st.textContent = "speaking";
+      } else if (isScreenTile) {
+        st.textContent = "ekran ulashmoqda";
+      } else {
+        const roleTxt = isOwnerTile ? "Owner" : (isAdminTile ? "Admin" : "O‘quvchi");
+        const speakTxt = canSpeakTile ? "gapirish mumkin" : "ruxsat kutilmoqda";
+        st.textContent = roleTxt + " • " + speakTxt;
+      }
     }
   });
 }
@@ -1314,11 +1278,8 @@ function openProfileSheet(pid) {
       : "<span>👑 Admin tayinlash</span><span>+</span>";
     adminBtn.onclick = () => {
       const nextAdmin = !isTargetAdmin;
-      if (nextAdmin) {
-        adminsSet.add(pid);
-      } else {
-        adminsSet.delete(pid);
-      }
+      if (nextAdmin) adminsSet.add(pid);
+      else adminsSet.delete(pid);
       refreshAllBadges();
       refreshTeacherPanel();
       broadcastState({
@@ -1347,6 +1308,8 @@ function openProfileSheet(pid) {
       handQueue = handQueue.filter((x) => x !== pid);
       speakAllowedMap.delete(pid);
       adminsSet.delete(pid);
+      screenSharingSet.delete(pid);
+      speakingSet.delete(pid);
       updateParticipantCount();
       refreshAllBadges();
       refreshTeacherPanel();
@@ -1411,6 +1374,7 @@ function addTile(id, displayName, photoUrl = "") {
     renderAvatarContent(av, safeName, resolvedPhoto);
   }
   refreshAllBadges();
+  sortGridTiles();
   return t;
 }
 
@@ -1425,6 +1389,7 @@ function setTileVideoState(id, hasVideo) {
     t.classList.add("video-off");
   }
   refreshAllBadges();
+  sortGridTiles();
 }
 
 function setTileMicState(id, isMuted) {
@@ -1449,12 +1414,15 @@ function hookTrackIntoRecorder(track) {
   }
 }
 
-function attach(track, participant) {
+function attach(track, participant, pub = null) {
   const id = participant.identity;
   const displayName = participant.name || id;
   const t = addTile(id, displayName);
 
   if (track.kind === "video") {
+    const isScreen = pub && pub.source === LivekitClient.Track.Source.ScreenShare;
+    if (isScreen) setScreenSharingState(id, true);
+
     const oldVideo = t.querySelector("video");
     if (oldVideo) oldVideo.remove();
     const videoEl = track.attach();
@@ -1462,7 +1430,7 @@ function attach(track, participant) {
     videoEl.playsInline = true;
     videoEl.onclick = (ev) => {
       ev.stopPropagation();
-      openVideoLightbox(videoEl, displayName + " — Ekran / Video");
+      openVideoLightbox(videoEl, displayName + (isScreen ? " — Ulashilgan ekran" : " — Video"));
     };
     t.prepend(videoEl);
     setTileVideoState(id, true);
@@ -1478,10 +1446,13 @@ function attach(track, participant) {
   }
 }
 
-function detachTrack(track, participant) {
+function detachTrack(track, participant, pub = null) {
   const els = track.detach();
   els.forEach((el) => el.remove());
   if (track.kind === "video" && participant) {
+    if (pub && pub.source === LivekitClient.Track.Source.ScreenShare) {
+      setScreenSharingState(participant.identity, false);
+    }
     const t = document.getElementById("t-" + participant.identity);
     if (t && !t.querySelector("video")) {
       setTileVideoState(participant.identity, false);
@@ -1495,15 +1466,18 @@ function syncParticipant(participant, isLocal = false) {
   addTile(id, displayName, isLocal ? myPhotoUrl : "");
 
   let hasActiveVideo = false;
+  let hasScreen = false;
   participant.trackPublications.forEach((pub) => {
     if (pub.track && pub.kind === "video" && !pub.isMuted) {
-      attach(pub.track, participant);
+      if (pub.source === LivekitClient.Track.Source.ScreenShare) hasScreen = true;
+      attach(pub.track, participant, pub);
       hasActiveVideo = true;
     } else if (pub.track && pub.kind === "audio") {
-      if (!isLocal) attach(pub.track, participant);
+      if (!isLocal) attach(pub.track, participant, pub);
       else hookTrackIntoRecorder(pub.track);
     }
   });
+  setScreenSharingState(id, hasScreen);
   setTileVideoState(id, hasActiveVideo);
 
   const micPub = participant.getTrackPublication(LivekitClient.Track.Source.Microphone);
@@ -1621,12 +1595,6 @@ document.addEventListener("click", () => {
   $("menuDropdown").classList.remove("open");
 });
 
-$("menuSnowBtn").onclick = () => {
-  snowEnabled = !snowEnabled;
-  syncSnowState();
-  $("menuDropdown").classList.remove("open");
-};
-
 function toggleExpandWindow() {
   if (tg) {
     try { tg.expand(); } catch {}
@@ -1698,7 +1666,7 @@ $("menuShareGroupBtn").onclick = async () => {
   $("menuDropdown").classList.remove("open");
   if (!currentRoomName) return;
   const shareText =
-    "🎄 Yangi yil darsi boshlandi: " + currentRoomName + "\n" +
+    "📚 Dars boshlandi: " + currentRoomName + "\n" +
     "📱 Telegramdan kirish: " + buildTelegramInviteLink(currentRoomName) + "\n" +
     "💻 Kompyuterdan kirish: " + buildWebInviteLink(currentRoomName);
   await copyTextSafe(
@@ -2086,7 +2054,7 @@ async function applyLocalCameraTrack(forceRestart = false) {
 
   const camPub = room.localParticipant.getTrackPublication(LivekitClient.Track.Source.Camera);
   if (camPub && camPub.track) {
-    attach(camPub.track, room.localParticipant);
+    attach(camPub.track, room.localParticipant, camPub);
     setTileVideoState(localId, true);
   }
 }
@@ -2143,6 +2111,8 @@ async function joinRoom(autoFromInvite = false) {
     adminsSet.clear();
     speakAllowedMap.clear();
     participantPhotoMap.clear();
+    screenSharingSet.clear();
+    speakingSet.clear();
     handQueue = [];
     myHandRaised = false;
     panelForceOpen = isWhitelistedOwner;
@@ -2223,6 +2193,7 @@ async function joinRoom(autoFromInvite = false) {
           applyStaffVisibility();
           refreshAllBadges();
           refreshTeacherPanel();
+          sortGridTiles();
         }
       } catch (e) {
         console.warn("Data parse error:", e);
@@ -2230,37 +2201,35 @@ async function joinRoom(autoFromInvite = false) {
     });
 
     room.on(LivekitClient.RoomEvent.TrackSubscribed, (track, pub, p) => {
-      attach(track, p);
+      attach(track, p, pub);
       if (track.kind === "video") setTileVideoState(p.identity, true);
     });
 
     room.on(LivekitClient.RoomEvent.TrackUnsubscribed, (track, pub, p) => {
-      detachTrack(track, p);
+      detachTrack(track, p, pub);
     });
 
     room.on(LivekitClient.RoomEvent.TrackMuted, (pub, p) => {
       if (pub.kind === "audio") setTileMicState(p.identity, true);
-      if (pub.kind === "video") setTileVideoState(p.identity, false);
+      if (pub.kind === "video") {
+        if (pub.source === LivekitClient.Track.Source.ScreenShare) setScreenSharingState(p.identity, false);
+        setTileVideoState(p.identity, false);
+      }
     });
 
     room.on(LivekitClient.RoomEvent.TrackUnmuted, (pub, p) => {
       if (pub.kind === "audio") setTileMicState(p.identity, false);
       if (pub.kind === "video" && pub.track) {
-        attach(pub.track, p);
+        attach(pub.track, p, pub);
         setTileVideoState(p.identity, true);
       }
     });
 
     room.on(LivekitClient.RoomEvent.ActiveSpeakersChanged, (speakers) => {
-      const speakerIds = new Set(speakers.map((s) => s.identity));
-      document.querySelectorAll(".tile").forEach((tile) => {
-        const pid = tile.id.replace(/^t-/, "");
-        const isSpeaking = speakerIds.has(pid);
-        tile.classList.toggle("speaking", isSpeaking);
-        const st = tile.querySelector(".status-text");
-        if (st && isSpeaking) st.textContent = "speaking";
-      });
+      speakingSet.clear();
+      speakers.forEach((s) => speakingSet.add(s.identity));
       refreshAllBadges();
+      sortGridTiles();
     });
 
     room.on(LivekitClient.RoomEvent.ParticipantConnected, (p) => {
@@ -2276,6 +2245,8 @@ async function joinRoom(autoFromInvite = false) {
       speakAllowedMap.delete(p.identity);
       adminsSet.delete(p.identity);
       participantPhotoMap.delete(p.identity);
+      screenSharingSet.delete(p.identity);
+      speakingSet.delete(p.identity);
       updateParticipantCount();
       refreshAllBadges();
       refreshTeacherPanel();
@@ -2302,7 +2273,7 @@ async function joinRoom(autoFromInvite = false) {
     await room.localParticipant.setMicrophoneEnabled(micEnabled);
 
     currentRoomName = rname;
-    $("roomTitle").textContent = "🎄 " + rname;
+    $("roomTitle").textContent = rname;
     $("join").style.display = "none";
     $("call").style.display = "flex";
 
@@ -2313,8 +2284,8 @@ async function joinRoom(autoFromInvite = false) {
     refreshAllBadges();
     refreshTeacherPanel();
     refreshControlButtons();
+    sortGridTiles();
     broadcastState();
-    showTempBanner("🎄 Yangi yilingiz bilan! Xonaga xush kelibsiz.");
   } catch (e) {
     console.error(e);
     let msg = e && e.message ? e.message : String(e);
@@ -2449,6 +2420,7 @@ $("screenBtn").onclick = async () => {
         });
         const lid = getLocalId();
         const dispName = room.localParticipant.name || lid;
+        setScreenSharingState(lid, true);
         const t = addTile(lid, dispName, myPhotoUrl);
         const oldVideo = t.querySelector("video");
         if (oldVideo) oldVideo.remove();
@@ -2513,6 +2485,7 @@ async function stopScreenShareAndSystemAudio() {
 
   const lid = getLocalId();
   if (lid) {
+    setScreenSharingState(lid, false);
     const t = document.getElementById("t-" + lid);
     if (t) {
       const oldVideo = t.querySelector("video");
@@ -2560,6 +2533,8 @@ function leave() {
   adminsSet.clear();
   speakAllowedMap.clear();
   participantPhotoMap.clear();
+  screenSharingSet.clear();
+  speakingSet.clear();
   panelForceOpen = false;
   applyStaffVisibility();
   $("handBtn").classList.remove("active");
