@@ -584,12 +584,6 @@
     font-size: 19px;
   }
 
-  .ctrl-btn svg {
-    width: 23px;
-    height: 23px;
-    fill: currentColor;
-  }
-
   #micBtn {
     background: var(--accent);
     box-shadow: 0 4px 16px var(--accent-soft);
@@ -754,10 +748,8 @@ function markRoomEndedLocally(roomName, byName) {
 
 function isRoomEndedLocally(roomName) {
   if (!roomName) return false;
-  const map = getEndedRoomsMap();
-  const entry = map[roomName];
+  const entry = getEndedRoomsMap()[roomName];
   if (!entry) return false;
-  // 12 soat davomida o'chgan xona sifatida bloklanadi (yoki owner qayta ochguncha)
   return Date.now() - entry.endedAt < 12 * 60 * 60 * 1000;
 }
 
@@ -981,7 +973,6 @@ async function endRoomForEveryone() {
     byName: actorName
   };
 
-  // Ishonchli yetib borishi uchun ikki marta qisqa interval bilan yuborish
   try {
     room.localParticipant.publishData(encoder.encode(JSON.stringify(payload)), { reliable: true });
     setTimeout(() => {
