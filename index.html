@@ -785,7 +785,7 @@
 
     <div id="menuDropdown">
       <button id="menuRecBtn" class="menu-item staff-only" type="button">⏺️ Darsni yozishni boshlash</button>
-      <button id="menuScreenRecBtn" class="menu-item staff-only" type="button">🖥️ Ekran yozishni to‘xtatish / boshlash</button>
+      <button id="menuScreenRecBtn" class="menu-item staff-only" type="button">🖥️ Ekran yozishni boshlash</button>
       <button id="menuTeacherPanelBtn" class="menu-item staff-only" type="button">👑 O‘qituvchi va navbat paneli</button>
       <div class="menu-divider staff-only"></div>
       <button id="menuCopyBtn" class="menu-item" type="button">🔗 Telegram taklif silka</button>
@@ -947,9 +947,28 @@ document.addEventListener("click", (e) => {
 }, true);
 
 function getInviteRoomFromUrl() {
-  const fromQuery = urlParams.get("room") || urlParams.get("tgWebAppStartParam");
+  const fromQuery =
+    urlParams.get("room") ||
+    urlParams.get("startapp") ||
+    urlParams.get("tgWebAppStartParam");
   const fromTg = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : "";
-  const raw = (fromTg || fromQuery || "").trim();
+
+  let fromHash = "";
+  if (window.location.hash) {
+    const h = window.location.hash.replace(/^#/, "");
+    const hParams = new URLSearchParams(h);
+    fromHash =
+      hParams.get("room") ||
+      hParams.get("startapp") ||
+      hParams.get("tgWebAppStartParam") ||
+      "";
+    if (!fromHash && hParams.get("tgWebAppData")) {
+      const dataParams = new URLSearchParams(hParams.get("tgWebAppData"));
+      fromHash = dataParams.get("start_param") || "";
+    }
+  }
+
+  const raw = (fromTg || fromQuery || fromHash || "").trim();
   if (!raw) return "";
   try {
     return decodeURIComponent(raw);
@@ -958,7 +977,7 @@ function getInviteRoomFromUrl() {
   }
 }
 
-const invitedRoom = getInviteRoomFromUrl();
+let invitedRoom = getInviteRoomFromUrl();
 if (invitedRoom) {
   $("room").value = invitedRoom;
 }
@@ -1046,6 +1065,16 @@ function applyStaffVisibility() {
   refreshTeacherPanel();
 }
 
+function refreshScreenRecMenuLabel() {
+  const btn = $("menuScreenRecBtn");
+  if (!btn) return;
+  const active = screenRecorder && screenRecorder.state === "recording";
+  btn.textContent = active
+    ? "⏹️ Ekran yozishni to‘xtatish"
+    : "🖥️ Ekran yozishni boshlash";
+  btn.classList.toggle("recording-item", !!active);
+}
+
 function getInitials(fullName) {
   const parts = String(fullName || "U").trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "U";
@@ -1088,10 +1117,8 @@ function sortGridTiles() {
 
   const score = (tile) => {
     const pid = tile.id.replace(/^t-/, "");
-    const isScreen = screenSharingSet.has(pid);
-    const isSpeaking = speakingSet.has(pid);
-    if (isScreen) return 0;   // Ekran ulashayotgan har doim 1-o‘rinda
-    if (isSpeaking) return 1; // Gapirayotgan odam keyingi o‘rinda
+    if (screenSharingSet.has(pid)) return 0; // Ekran ulashayotgan har doim eng tepada
+    if (speakingSet.has(pid)) return 1;      // Gapirayotgan odam undan keyingi o‘rinda
     return 2;
   };
 
@@ -1588,6 +1615,7 @@ function showTempBanner(text) {
 $("menuBtn").onclick = (e) => {
   e.stopPropagation();
   applyStaffVisibility();
+  refreshScreenRecMenuLabel();
   $("menuDropdown").classList.toggle("open");
 };
 
@@ -1849,8 +1877,8 @@ async function startScreenRecordingWithStream(existingStream = null) {
       if (!existingStream && screenCaptureStream) {
         screenCaptureStream.getTracks().forEach((t) => t.stop());
       }
-      screenCaptureStream = null;
       screenRecorder = null;
+      refreshScreenRecMenuLabel();
 
       if (!blob.size) {
         showTempBanner("⚠️ Ekran videosi bo'sh chiqdi");
@@ -1864,6 +1892,7 @@ async function startScreenRecordingWithStream(existingStream = null) {
 
     screenRecorder.start(1000);
     screenRecSeconds = 0;
+    refreshScreenRecMenuLabel();
     $("recDownloadLink").style.display = "none";
     $("recBanner").classList.remove("info-banner");
     $("recDot").style.display = "";
@@ -1880,6 +1909,7 @@ async function startScreenRecordingWithStream(existingStream = null) {
     }, 1000);
   } catch (err) {
     console.warn("Screen recording error:", err);
+    refreshScreenRecMenuLabel();
     showTempBanner("⚠️ Ekran video yozish boshlanmadi");
   }
 }
@@ -1896,10 +1926,8 @@ function stopScreenRecording() {
   if (screenRecorder && screenRecorder.state !== "inactive") {
     try { screenRecorder.requestData(); } catch {}
     screenRecorder.stop();
-  } else if (screenCaptureStream) {
-    screenCaptureStream.getTracks().forEach((t) => t.stop());
-    screenCaptureStream = null;
   }
+  refreshScreenRecMenuLabel();
 }
 
 async function startRecording() {
@@ -2284,6 +2312,7 @@ async function joinRoom(autoFromInvite = false) {
     refreshAllBadges();
     refreshTeacherPanel();
     refreshControlButtons();
+    refreshScreenRecMenuLabel();
     sortGridTiles();
     broadcastState();
   } catch (e) {
@@ -2304,9 +2333,19 @@ async function joinRoom(autoFromInvite = false) {
 
 $("joinBtn").onclick = () => joinRoom(false);
 
-if (invitedRoom) {
+let autoJoinStarted = false;
+function tryAutoJoinFromInvite() {
+  if (autoJoinStarted || room) return;
+  const r = getInviteRoomFromUrl();
+  if (!r) return;
+  invitedRoom = r;
+  $("room").value = r;
+  autoJoinStarted = true;
   joinRoom(true);
 }
+
+tryAutoJoinFromInvite();
+setTimeout(tryAutoJoinFromInvite, 350);
 
 $("micBtn").onclick = async () => {
   if (!room) return;
@@ -2450,10 +2489,7 @@ $("screenBtn").onclick = async () => {
 
       screenEnabled = true;
       refreshControlButtons();
-
-      if (isLocalStaff()) {
-        await startScreenRecordingWithStream(displayStream);
-      }
+      // Avtomatik ekran yozish o‘chirilgan: faqat menyudan qo‘lda boshlanadi
     } catch (e) {
       await stopScreenShareAndSystemAudio();
       console.error("Screen share error:", e);
@@ -2528,6 +2564,7 @@ function leave() {
   camFacingMode = "user";
   micEnabled = false;
   myHandRaised = false;
+  autoJoinStarted = false;
   handQueue = [];
   ownerIdentities.clear();
   adminsSet.clear();
@@ -2537,6 +2574,7 @@ function leave() {
   speakingSet.clear();
   panelForceOpen = false;
   applyStaffVisibility();
+  refreshScreenRecMenuLabel();
   $("handBtn").classList.remove("active");
   $("handLabel").textContent = "Qo‘l";
   $("teacherPanel").classList.remove("visible");
