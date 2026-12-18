@@ -946,29 +946,48 @@ document.addEventListener("click", (e) => {
   }
 }, true);
 
-function getInviteRoomFromUrl() {
-  const fromQuery =
-    urlParams.get("room") ||
-    urlParams.get("startapp") ||
-    urlParams.get("tgWebAppStartParam");
-  const fromTg = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : "";
+function parseParamsFromString(str) {
+  if (!str) return null;
+  const clean = String(str).replace(/^[?#]/, "");
+  return new URLSearchParams(clean);
+}
 
-  let fromHash = "";
-  if (window.location.hash) {
-    const h = window.location.hash.replace(/^#/, "");
-    const hParams = new URLSearchParams(h);
-    fromHash =
-      hParams.get("room") ||
-      hParams.get("startapp") ||
-      hParams.get("tgWebAppStartParam") ||
-      "";
-    if (!fromHash && hParams.get("tgWebAppData")) {
-      const dataParams = new URLSearchParams(hParams.get("tgWebAppData"));
-      fromHash = dataParams.get("start_param") || "";
+function getInviteRoomFromUrl() {
+  const candidates = [];
+
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+    candidates.push(tg.initDataUnsafe.start_param);
+  }
+
+  const q = parseParamsFromString(window.location.search);
+  if (q) {
+    for (const k of ["room", "startapp", "tgWebAppStartParam", "start_param"]) {
+      const v = q.get(k);
+      if (v) candidates.push(v);
     }
   }
 
-  const raw = (fromTg || fromQuery || fromHash || "").trim();
+  const h = parseParamsFromString(window.location.hash);
+  if (h) {
+    for (const k of ["room", "startapp", "tgWebAppStartParam", "start_param"]) {
+      const v = h.get(k);
+      if (v) candidates.push(v);
+    }
+    const tgData = h.get("tgWebAppData");
+    if (tgData) {
+      const dp = parseParamsFromString(tgData);
+      const sp = dp && dp.get("start_param");
+      if (sp) candidates.push(sp);
+    }
+  }
+
+  if (tg && typeof tg.initData === "string" && tg.initData.includes("start_param=")) {
+    const dp = parseParamsFromString(tg.initData);
+    const sp = dp && dp.get("start_param");
+    if (sp) candidates.push(sp);
+  }
+
+  const raw = (candidates.find(Boolean) || "").trim();
   if (!raw) return "";
   try {
     return decodeURIComponent(raw);
@@ -1117,8 +1136,8 @@ function sortGridTiles() {
 
   const score = (tile) => {
     const pid = tile.id.replace(/^t-/, "");
-    if (screenSharingSet.has(pid)) return 0; // Ekran ulashayotgan har doim eng tepada
-    if (speakingSet.has(pid)) return 1;      // Gapirayotgan odam undan keyingi o‘rinda
+    if (screenSharingSet.has(pid)) return 0;
+    if (speakingSet.has(pid)) return 1;
     return 2;
   };
 
@@ -1283,10 +1302,7 @@ function openProfileSheet(pid) {
 
     refreshAllBadges();
     refreshTeacherPanel();
-    broadcastState({
-      speakTargetIdentity: pid,
-      allowSpeak: nextAllow
-    });
+    broadcastState({ speakTargetIdentity: pid, allowSpeak: nextAllow });
     closeProfileSheet();
     showTempBanner(
       nextAllow
@@ -1309,10 +1325,7 @@ function openProfileSheet(pid) {
       else adminsSet.delete(pid);
       refreshAllBadges();
       refreshTeacherPanel();
-      broadcastState({
-        adminTargetIdentity: pid,
-        grantAdmin: nextAdmin
-      });
+      broadcastState({ adminTargetIdentity: pid, grantAdmin: nextAdmin });
       closeProfileSheet();
       showTempBanner(
         nextAdmin
@@ -1408,13 +1421,8 @@ function addTile(id, displayName, photoUrl = "") {
 function setTileVideoState(id, hasVideo) {
   const t = document.getElementById("t-" + id);
   if (!t) return;
-  if (hasVideo) {
-    t.classList.remove("video-off");
-    t.classList.add("has-video");
-  } else {
-    t.classList.remove("has-video");
-    t.classList.add("video-off");
-  }
+  t.classList.toggle("has-video", hasVideo);
+  t.classList.toggle("video-off", !hasVideo);
   refreshAllBadges();
   sortGridTiles();
 }
@@ -2334,18 +2342,24 @@ async function joinRoom(autoFromInvite = false) {
 $("joinBtn").onclick = () => joinRoom(false);
 
 let autoJoinStarted = false;
-function tryAutoJoinFromInvite() {
+function tryAutoJoinFromInvite(attempt = 1) {
   if (autoJoinStarted || room) return;
   const r = getInviteRoomFromUrl();
-  if (!r) return;
-  invitedRoom = r;
-  $("room").value = r;
-  autoJoinStarted = true;
-  joinRoom(true);
+  if (r) {
+    invitedRoom = r;
+    $("room").value = r;
+    autoJoinStarted = true;
+    joinRoom(true);
+    return;
+  }
+  if (attempt < 8) {
+    setTimeout(() => tryAutoJoinFromInvite(attempt + 1), 250);
+  } else {
+    $("status").textContent = "Taklif kodi kelmadi — xona nomini kiriting";
+  }
 }
 
-tryAutoJoinFromInvite();
-setTimeout(tryAutoJoinFromInvite, 350);
+tryAutoJoinFromInvite(1);
 
 $("micBtn").onclick = async () => {
   if (!room) return;
