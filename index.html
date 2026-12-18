@@ -2349,16 +2349,18 @@ function tryAutoJoinFromInvite(attempt = 1) {
     invitedRoom = r;
     $("room").value = r;
     autoJoinStarted = true;
+    $("status").textContent = "Taklif bo‘yicha xonaga kirilmoqda...";
     joinRoom(true);
     return;
   }
-  if (attempt < 8) {
+  if (attempt < 10) {
     setTimeout(() => tryAutoJoinFromInvite(attempt + 1), 250);
-  } else {
-    $("status").textContent = "Taklif kodi kelmadi — xona nomini kiriting";
   }
 }
 
+if (tg && typeof tg.onEvent === "function") {
+  tg.onEvent("viewportChanged", () => tryAutoJoinFromInvite(1));
+}
 tryAutoJoinFromInvite(1);
 
 $("micBtn").onclick = async () => {
