@@ -23,9 +23,7 @@
     --border: rgba(255, 255, 255, 0.08);
   }
 
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
   html, body {
     margin: 0;
@@ -38,10 +36,7 @@
     overflow: hidden;
   }
 
-  body {
-    display: flex;
-    flex-direction: column;
-  }
+  body { display: flex; flex-direction: column; }
 
   #join {
     padding: 26px 24px;
@@ -75,13 +70,8 @@
     outline: none;
   }
 
-  input:focus, select:focus {
-    border-color: var(--accent);
-  }
-
-  input::placeholder {
-    color: var(--muted);
-  }
+  input:focus, select:focus { border-color: var(--accent); }
+  input::placeholder { color: var(--muted); }
 
   .role-badge-box {
     padding: 10px 12px;
@@ -101,9 +91,7 @@
     transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   }
 
-  button:active {
-    transform: scale(0.96);
-  }
+  button:active { transform: scale(0.96); }
 
   #joinBtn {
     padding: 13px;
@@ -114,9 +102,7 @@
     color: #fff;
   }
 
-  #joinBtn:hover {
-    background: #2563eb;
-  }
+  #joinBtn:hover { background: #2563eb; }
 
   #status {
     min-height: 18px;
@@ -165,10 +151,7 @@
     color: var(--fg);
   }
 
-  #centerHeader {
-    text-align: center;
-    min-width: 0;
-  }
+  #centerHeader { text-align: center; min-width: 0; }
 
   #roomTitle {
     font-size: 15.5px;
@@ -218,14 +201,8 @@
     text-align: left;
   }
 
-  .menu-item:hover {
-    background: var(--card-hover);
-  }
-
-  .menu-item.recording-item {
-    color: #f87171;
-    font-weight: 600;
-  }
+  .menu-item:hover { background: var(--card-hover); }
+  .menu-item.recording-item { color: #f87171; font-weight: 600; }
 
   .menu-divider {
     height: 1px;
@@ -250,9 +227,7 @@
     flex-shrink: 0;
   }
 
-  #recBanner.active {
-    display: flex;
-  }
+  #recBanner.active { display: flex; }
 
   #recBanner.info-banner {
     background: var(--accent-soft);
@@ -292,9 +267,7 @@
     flex-shrink: 0;
   }
 
-  #teacherPanel.visible {
-    display: block;
-  }
+  #teacherPanel.visible { display: block; }
 
   .teacher-panel-head {
     display: flex;
@@ -306,11 +279,7 @@
     font-weight: 600;
   }
 
-  .teacher-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .teacher-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
   .mini-btn {
     padding: 7px 11px;
@@ -321,9 +290,7 @@
     font-weight: 500;
   }
 
-  .mini-btn:hover {
-    background: var(--card-hover);
-  }
+  .mini-btn:hover { background: var(--card-hover); }
 
   #grid {
     flex: 1;
@@ -370,9 +337,7 @@
     cursor: zoom-in;
   }
 
-  .tile.has-video video.cam-natural {
-    transform: scaleX(1);
-  }
+  .tile.has-video video.cam-natural { transform: scaleX(1); }
 
   .tile.has-video .list-row {
     position: absolute;
@@ -397,22 +362,15 @@
     flex-shrink: 0;
   }
 
-  .tile.video-off:hover {
-    background: var(--card-hover);
-  }
+  .tile.video-off:hover { background: var(--card-hover); }
 
   .tile.video-off.speaking {
     border-color: rgba(96, 165, 250, 0.7);
     box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.3);
   }
 
-  .tile.video-off.hand-raised {
-    border-color: rgba(234, 179, 8, 0.55);
-  }
-
-  .tile.video-off video {
-    display: none;
-  }
+  .tile.video-off.hand-raised { border-color: rgba(234, 179, 8, 0.55); }
+  .tile.video-off video { display: none; }
 
   .list-row {
     display: flex;
@@ -451,11 +409,7 @@
     display: block;
   }
 
-  .user-meta {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
+  .user-meta { display: flex; flex-direction: column; min-width: 0; }
 
   .name-line {
     display: flex;
@@ -520,10 +474,7 @@
     margin-top: 2px;
   }
 
-  .tile.speaking .status-text {
-    color: #60a5fa;
-    font-weight: 600;
-  }
+  .tile.speaking .status-text { color: #60a5fa; font-weight: 600; }
 
   .right-controls {
     display: flex;
@@ -542,9 +493,7 @@
     flex-shrink: 0;
   }
 
-  .mic-icon-right.unmuted {
-    color: #60a5fa;
-  }
+  .mic-icon-right.unmuted { color: #60a5fa; }
 
   #videoLightbox {
     display: none;
@@ -558,9 +507,7 @@
     padding: 16px;
   }
 
-  #videoLightbox.open {
-    display: flex;
-  }
+  #videoLightbox.open { display: flex; }
 
   #lightboxTopbar {
     position: fixed;
@@ -622,9 +569,7 @@
     padding: 16px;
   }
 
-  #profileSheetBackdrop.open {
-    display: flex;
-  }
+  #profileSheetBackdrop.open { display: flex; }
 
   #profileSheet {
     width: 100%;
@@ -648,16 +593,8 @@
     border-bottom: 1px solid var(--border);
   }
 
-  .profile-sheet-name {
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  .profile-sheet-sub {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
+  .profile-sheet-name { font-size: 16px; font-weight: 700; }
+  .profile-sheet-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
   .sheet-action-btn {
     width: 100%;
@@ -673,9 +610,7 @@
     justify-content: space-between;
   }
 
-  .sheet-action-btn:hover {
-    background: var(--card-hover);
-  }
+  .sheet-action-btn:hover { background: var(--card-hover); }
 
   .sheet-action-btn.allow-speak {
     background: rgba(34, 197, 94, 0.16);
@@ -728,40 +663,19 @@
     font-size: 19px;
   }
 
-  .ctrl-btn svg {
-    width: 23px;
-    height: 23px;
-    fill: currentColor;
-  }
+  .ctrl-btn svg { width: 23px; height: 23px; fill: currentColor; }
 
   #micBtn {
     background: var(--accent);
     box-shadow: 0 4px 16px var(--accent-soft);
   }
 
-  #micBtn.active {
-    background: #2563eb;
-  }
+  #micBtn.active { background: #2563eb; }
+  #camBtn.active, #switchCamBtn.active, #screenBtn.active { background: #1d4ed8; }
+  #handBtn.active { background: #a16207; }
+  #leaveBtn { background: var(--danger); }
 
-  #camBtn.active,
-  #switchCamBtn.active,
-  #screenBtn.active {
-    background: #1d4ed8;
-  }
-
-  #handBtn.active {
-    background: #a16207;
-  }
-
-  #leaveBtn {
-    background: var(--danger);
-  }
-
-  .ctrl-label {
-    font-size: 11px;
-    color: var(--muted);
-    user-select: none;
-  }
+  .ctrl-label { font-size: 11px; color: var(--muted); user-select: none; }
 </style>
 </head>
 <body>
@@ -878,8 +792,45 @@
 <script>
 const BOT_USERNAME = "darsvideochati_bot";
 const DEFAULT_ROOM = "asosiy-dars";
+const START_REPLY_TEXT = "Darsga qoshilish ushbu silkani bosing https://t.me/darsvideochati_bot?startapp=asosiy-dars";
+const WELCOME_STICKER_FILE_ID = "CAACAgIAAxkBAA...";
 const OWNER_CHAT_IDS = ["9152309447", "8259169140"];
 const ALLOWED_OWNER_IDS = ["9152309447", "8259169140"];
+
+async function handleTelegramUpdate(update, botToken) {
+  const msg = update && update.message;
+  if (!msg || !msg.chat) return;
+
+  const chatId = msg.chat.id;
+  const text = (msg.text || "").trim();
+
+  if (text.startsWith("/start")) {
+    const parts = text.split(/\s+/);
+    const roomName = (parts[1] || DEFAULT_ROOM).trim();
+    const replyText =
+      roomName === DEFAULT_ROOM
+        ? START_REPLY_TEXT
+        : `Darsga qoshilish ushbu silkani bosing https://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(roomName)}`;
+
+    if (WELCOME_STICKER_FILE_ID && !WELCOME_STICKER_FILE_ID.endsWith("...")) {
+      await fetch(`https://api.telegram.org/bot${botToken}/sendSticker`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, sticker: WELCOME_STICKER_FILE_ID })
+      });
+    }
+
+    await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: replyText,
+        disable_web_page_preview: false
+      })
+    });
+  }
+}
 
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
@@ -989,11 +940,7 @@ function getInviteRoomFromUrl() {
 
   const raw = (candidates.find(Boolean) || "").trim();
   if (!raw) return "";
-  try {
-    return decodeURIComponent(raw);
-  } catch {
-    return raw;
-  }
+  try { return decodeURIComponent(raw); } catch { return raw; }
 }
 
 let invitedRoom = getInviteRoomFromUrl() || DEFAULT_ROOM;
@@ -1075,9 +1022,7 @@ function applyStaffVisibility() {
   document.querySelectorAll(".staff-only").forEach((el) => {
     el.style.display = hasStaffAccess ? "" : "none";
   });
-  if (!hasStaffAccess) {
-    panelForceOpen = false;
-  }
+  if (!hasStaffAccess) panelForceOpen = false;
   refreshTeacherPanel();
 }
 
@@ -1085,9 +1030,7 @@ function refreshScreenRecMenuLabel() {
   const btn = $("menuScreenRecBtn");
   if (!btn) return;
   const active = screenRecorder && screenRecorder.state === "recording";
-  btn.textContent = active
-    ? "⏹️ Ekran yozishni to‘xtatish"
-    : "🖥️ Ekran yozishni boshlash";
+  btn.textContent = active ? "⏹️ Ekran yozishni to‘xtatish" : "🖥️ Ekran yozishni boshlash";
   btn.classList.toggle("recording-item", !!active);
 }
 
@@ -1106,9 +1049,7 @@ function renderAvatarContent(avatarEl, displayName, photoUrl) {
     img.src = photoUrl;
     img.alt = initials;
     img.referrerPolicy = "no-referrer";
-    img.onerror = () => {
-      avatarEl.textContent = initials;
-    };
+    img.onerror = () => { avatarEl.textContent = initials; };
     avatarEl.innerHTML = "";
     avatarEl.appendChild(img);
   } else {
@@ -1583,11 +1524,7 @@ $("callNextBtn").onclick = async () => {
   speakAllowedMap.set(nextId, true);
   refreshAllBadges();
   refreshTeacherPanel();
-  broadcastState({
-    speakTargetIdentity: nextId,
-    allowSpeak: true,
-    calledName: nextName
-  });
+  broadcastState({ speakTargetIdentity: nextId, allowSpeak: true, calledName: nextName });
   showTempBanner("🎤 Gapirish ruxsati berildi: " + (nextName || nextId));
 };
 
@@ -1730,9 +1667,7 @@ function blobToBase64(blob) {
 }
 
 function triggerLocalDownload(blob, fileName) {
-  if (lastAudioObjectUrl) {
-    URL.revokeObjectURL(lastAudioObjectUrl);
-  }
+  if (lastAudioObjectUrl) URL.revokeObjectURL(lastAudioObjectUrl);
   const url = URL.createObjectURL(blob);
   lastAudioObjectUrl = url;
 
@@ -1751,9 +1686,7 @@ function triggerLocalDownload(blob, fileName) {
 
 function getRecipientChatIds() {
   const ids = new Set(OWNER_CHAT_IDS.map((x) => String(x)));
-  if (user && user.id != null) {
-    ids.add(String(user.id));
-  }
+  if (user && user.id != null) ids.add(String(user.id));
   return Array.from(ids);
 }
 
@@ -1795,11 +1728,8 @@ async function deliverRecordedMedia(blob, fileName, durationStr, labelPrefix = "
         })
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok !== false) {
-        sentCount++;
-      } else {
-        errors.push(chatId + ": " + (data.error || res.status));
-      }
+      if (res.ok && data.ok !== false) sentCount++;
+      else errors.push(chatId + ": " + (data.error || res.status));
     }
 
     if (sentCount > 0 && errors.length === 0) {
@@ -1836,9 +1766,7 @@ async function startScreenRecordingWithStream(existingStream = null) {
 
     if (room && micEnabled) {
       const localMic = room.localParticipant.getTrackPublication(LivekitClient.Track.Source.Microphone);
-      if (localMic && localMic.mediaStreamTrack) {
-        tracks.push(localMic.mediaStreamTrack);
-      }
+      if (localMic && localMic.mediaStreamTrack) tracks.push(localMic.mediaStreamTrack);
     }
 
     const combinedStream = new MediaStream(tracks);
@@ -1862,11 +1790,7 @@ async function startScreenRecordingWithStream(existingStream = null) {
     };
 
     const videoTrack = streamSource.getVideoTracks()[0];
-    if (videoTrack) {
-      videoTrack.onended = () => {
-        stopScreenRecording();
-      };
-    }
+    if (videoTrack) videoTrack.onended = () => stopScreenRecording();
 
     screenRecorder.onstop = async () => {
       if (screenRecInterval) {
@@ -1875,8 +1799,7 @@ async function startScreenRecordingWithStream(existingStream = null) {
       }
       const finalDuration = formatTime(screenRecSeconds);
       const rawMime = (screenRecorder && screenRecorder.mimeType) || "video/webm";
-      const isMp4 = /mp4/i.test(rawMime);
-      const ext = isMp4 ? ".mp4" : ".webm";
+      const ext = /mp4/i.test(rawMime) ? ".mp4" : ".webm";
       const blob = new Blob(screenChunks, { type: rawMime });
 
       if (!existingStream && screenCaptureStream) {
@@ -2029,9 +1952,7 @@ function stopRecording() {
   $("menuRecBtn").classList.remove("recording-item");
 
   if (mediaRecorder && mediaRecorder.state !== "inactive") {
-    try {
-      mediaRecorder.requestData();
-    } catch {}
+    try { mediaRecorder.requestData(); } catch {}
     mediaRecorder.stop();
   } else {
     showTempBanner("⚠️ Yozuv faol emas edi");
@@ -2041,21 +1962,15 @@ function stopRecording() {
 $("menuRecBtn").onclick = async () => {
   $("menuDropdown").classList.remove("open");
   if (!isLocalStaff()) return;
-  if (mediaRecorder && mediaRecorder.state === "recording") {
-    stopRecording();
-  } else {
-    await startRecording();
-  }
+  if (mediaRecorder && mediaRecorder.state === "recording") stopRecording();
+  else await startRecording();
 };
 
 $("menuScreenRecBtn").onclick = async () => {
   $("menuDropdown").classList.remove("open");
   if (!isLocalStaff()) return;
-  if (screenRecorder && screenRecorder.state === "recording") {
-    stopScreenRecording();
-  } else {
-    await startScreenRecording();
-  }
+  if (screenRecorder && screenRecorder.state === "recording") stopScreenRecording();
+  else await startScreenRecording();
 };
 
 function refreshControlButtons() {
@@ -2081,9 +1996,7 @@ async function applyLocalCameraTrack(forceRestart = false) {
     await new Promise((r) => setTimeout(r, 120));
   }
 
-  await room.localParticipant.setCameraEnabled(true, {
-    facingMode: { ideal: camFacingMode }
-  });
+  await room.localParticipant.setCameraEnabled(true, { facingMode: { ideal: camFacingMode } });
 
   const camPub = room.localParticipant.getTrackPublication(LivekitClient.Track.Source.Camera);
   if (camPub && camPub.track) {
@@ -2122,16 +2035,12 @@ async function joinRoom(autoFromInvite = false) {
     });
 
     let data;
-    try {
-      data = await res.json();
-    } catch {
+    try { data = await res.json(); } catch {
       throw new Error("Token serveri javob bermadi (" + res.status + ")");
     }
 
     const { token, url, error } = data;
-    if (error || !res.ok) {
-      throw new Error(error || ("Token olinmadi (" + res.status + ")"));
-    }
+    if (error || !res.ok) throw new Error(error || ("Token olinmadi (" + res.status + ")"));
     if (!token || !url || !/^wss?:\/\//.test(url)) {
       throw new Error("Server noto'g'ri LiveKit manzili yoki token qaytardi");
     }
@@ -2146,10 +2055,7 @@ async function joinRoom(autoFromInvite = false) {
     myHandRaised = false;
     panelForceOpen = isWhitelistedOwner;
 
-    room = new LivekitClient.Room({
-      adaptiveStream: true,
-      dynacast: true
-    });
+    room = new LivekitClient.Room({ adaptiveStream: true, dynacast: true });
 
     room.on(LivekitClient.RoomEvent.DataReceived, (payload) => {
       try {
@@ -2345,9 +2251,7 @@ function tryAutoJoinFromInvite(attempt = 1) {
     joinRoom(true);
     return;
   }
-  if (attempt < 8) {
-    setTimeout(() => tryAutoJoinFromInvite(attempt + 1), 250);
-  }
+  if (attempt < 8) setTimeout(() => tryAutoJoinFromInvite(attempt + 1), 250);
 }
 
 if (tg && typeof tg.onEvent === "function") {
@@ -2422,16 +2326,10 @@ async function acquireDisplayStreamForDevice() {
     return null;
   }
   try {
-    return await navigator.mediaDevices.getDisplayMedia({
-      video: { frameRate: 24 },
-      audio: true
-    });
+    return await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 24 }, audio: true });
   } catch (errWithAudio) {
     try {
-      return await navigator.mediaDevices.getDisplayMedia({
-        video: { frameRate: 24 },
-        audio: false
-      });
+      return await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 24 }, audio: false });
     } catch (errNoAudio) {
       throw errNoAudio || errWithAudio;
     }
@@ -2542,21 +2440,14 @@ async function stopScreenShareAndSystemAudio() {
 }
 
 $("leaveBtn").onclick = async () => {
-  if (mediaRecorder && mediaRecorder.state === "recording") {
-    stopRecording();
-  }
+  if (mediaRecorder && mediaRecorder.state === "recording") stopRecording();
   await stopScreenShareAndSystemAudio();
-  if (room) {
-    await room.disconnect();
-  } else {
-    leave();
-  }
+  if (room) await room.disconnect();
+  else leave();
 };
 
 function leave() {
-  if (mediaRecorder && mediaRecorder.state === "recording") {
-    stopRecording();
-  }
+  if (mediaRecorder && mediaRecorder.state === "recording") stopRecording();
   stopScreenRecording();
   unpublishSystemScreenAudio();
   if (screenCaptureStream) {
