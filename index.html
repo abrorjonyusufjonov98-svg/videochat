@@ -768,7 +768,6 @@
 <div id="join">
   <h2>Videochat</h2>
   <input id="name" placeholder="Ism va familiyangiz">
-  <input id="room" placeholder="Dars / xona nomi">
   <div class="role-badge-box" id="roleHintBox">🎓 Holat: O‘quvchi</div>
   <button id="joinBtn">Kirish</button>
   <small id="status"></small>
@@ -878,6 +877,7 @@
 
 <script>
 const BOT_USERNAME = "darsvideochati_bot";
+const DEFAULT_ROOM = "asosiy-dars";
 const OWNER_CHAT_IDS = ["9152309447", "8259169140"];
 const ALLOWED_OWNER_IDS = ["9152309447", "8259169140"];
 
@@ -996,10 +996,7 @@ function getInviteRoomFromUrl() {
   }
 }
 
-let invitedRoom = getInviteRoomFromUrl();
-if (invitedRoom) {
-  $("room").value = invitedRoom;
-}
+let invitedRoom = getInviteRoomFromUrl() || DEFAULT_ROOM;
 
 let room;
 let micEnabled = false;
@@ -2107,11 +2104,7 @@ async function joinRoom(autoFromInvite = false) {
     }
   }
 
-  const rname = $("room").value.trim();
-  if (!rname) {
-    $("status").textContent = "Dars / xona nomini kiriting";
-    return;
-  }
+  const rname = (getInviteRoomFromUrl() || invitedRoom || DEFAULT_ROOM).trim();
 
   $("status").textContent = "Xonaga ulanilmoqda...";
   $("joinBtn").disabled = true;
@@ -2347,13 +2340,12 @@ function tryAutoJoinFromInvite(attempt = 1) {
   const r = getInviteRoomFromUrl();
   if (r) {
     invitedRoom = r;
-    $("room").value = r;
     autoJoinStarted = true;
     $("status").textContent = "Taklif bo‘yicha xonaga kirilmoqda...";
     joinRoom(true);
     return;
   }
-  if (attempt < 10) {
+  if (attempt < 8) {
     setTimeout(() => tryAutoJoinFromInvite(attempt + 1), 250);
   }
 }
@@ -2453,7 +2445,7 @@ $("screenBtn").onclick = async () => {
       const displayStream = await acquireDisplayStreamForDevice();
 
       if (!displayStream) {
-        const webUrl = buildWebInviteLink(currentRoomName || $("room").value.trim() || "dars");
+        const webUrl = buildWebInviteLink(currentRoomName || DEFAULT_ROOM);
         showTempBanner("⚠️ Telefon ichki oynasida ekran ulashish cheklangan — Chrome/Safari da oching");
         if (tg && typeof tg.openLink === "function") {
           setTimeout(() => {
@@ -2505,7 +2497,6 @@ $("screenBtn").onclick = async () => {
 
       screenEnabled = true;
       refreshControlButtons();
-      // Avtomatik ekran yozish o‘chirilgan: faqat menyudan qo‘lda boshlanadi
     } catch (e) {
       await stopScreenShareAndSystemAudio();
       console.error("Screen share error:", e);
