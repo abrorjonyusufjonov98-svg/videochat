@@ -1,43 +1,37 @@
-const BOT_TOKEN = process.env.BOT_TOKEN;
-const START_REPLY_TEXT =
+const REPLY_TEXT =
   "Darsga qoshilish ushbu silkani bosing https://t.me/darsvideochati_bot?startapp=asosiy-dars";
-const WELCOME_STICKER_FILE_ID = ""; // ixtiyoriy: stiker file_id
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(200).send("OK");
   }
 
-  try {
-    const msg = req.body && req.body.message;
-    if (msg && msg.chat && (msg.text || "").trim().startsWith("/start")) {
-      const chatId = msg.chat.id;
+  const botToken = process.env.BOT_TOKEN;
+  if (!botToken) {
+    console.error("BOT_TOKEN missing");
+    return res.status(200).json({ ok: true });
+  }
 
-      if (WELCOME_STICKER_FILE_ID && BOT_TOKEN) {
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendSticker`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: chatId,
-            sticker: WELCOME_STICKER_FILE_ID
-          })
-        });
-      }
-
-      if (BOT_TOKEN) {
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: START_REPLY_TEXT,
-            disable_web_page_preview: false
-          })
-        });
-      }
+  let body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      body = {};
     }
-  } catch (err) {
-    console.error("Webhook error:", err);
+  }
+
+  const chatId = body?.message?.chat?.id;
+  if (chatId) {
+    await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: REPLY_TEXT,
+        disable_web_page_preview: false
+      })
+    });
   }
 
   return res.status(200).json({ ok: true });
