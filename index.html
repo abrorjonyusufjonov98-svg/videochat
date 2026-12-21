@@ -335,7 +335,6 @@
     border-color: rgba(239, 68, 68, 0.4);
   }
 
-  /* Ekran ulashgan odam doimo tepada turadigan maydon */
   #stageDock {
     display: none;
     flex-direction: column;
@@ -431,10 +430,6 @@
     background: #070b11;
     display: block;
     cursor: zoom-in;
-  }
-
-  .tile.has-video video.cam-natural {
-    transform: scaleX(1);
   }
 
   .tile.has-video .list-row {
@@ -713,18 +708,6 @@
     justify-content: space-between;
   }
 
-  .sheet-action-btn.allow-speak {
-    background: rgba(46, 160, 67, 0.22);
-    color: #8ce99a;
-    border: 1px solid rgba(46, 160, 67, 0.4);
-  }
-
-  .sheet-action-btn.admin-btn {
-    background: rgba(245, 185, 66, 0.16);
-    color: #ffd369;
-    border: 1px solid rgba(245, 185, 66, 0.35);
-  }
-
   #controls {
     display: flex;
     justify-content: space-around;
@@ -799,7 +782,7 @@
   <h2>Videochat</h2>
   <input id="name" placeholder="Ism va familiyangiz">
   <input id="room" placeholder="Dars / xona nomi">
-  <div class="role-badge-box" id="roleHintBox">🎓 Holat: O‘quvchi</div>
+  <div class="role-badge-box" id="roleHintBox">Holat: O‘quvchi</div>
   <button id="joinBtn" type="button">Kirish</button>
   <small id="status"></small>
 </div>
@@ -814,34 +797,34 @@
     <button id="expandBtn" class="icon-top-btn" type="button" title="Kattalashtirish">⤢</button>
 
     <div id="menuDropdown">
-      <button id="menuRecBtn" class="menu-item staff-only" type="button">⏺️ Darsni yozishni boshlash</button>
-      <button id="menuScreenRecBtn" class="menu-item staff-only" type="button">🖥️ Ekran yozishni boshlash</button>
-      <button id="menuTeacherPanelBtn" class="menu-item staff-only" type="button">👑 O‘qituvchi va navbat paneli</button>
+      <button id="menuRecBtn" class="menu-item staff-only" type="button">Darsni yozishni boshlash</button>
+      <button id="menuScreenRecBtn" class="menu-item staff-only" type="button">Ekran yozishni boshlash (ovoz bilan)</button>
+      <button id="menuTeacherPanelBtn" class="menu-item staff-only" type="button">O‘qituvchi va navbat paneli</button>
       <div class="menu-divider staff-only"></div>
-      <button id="menuCopyBtn" class="menu-item" type="button">🔗 Telegram taklif silka</button>
-      <button id="menuCopyWebBtn" class="menu-item" type="button">💻 Kompyuterdan kirish linki</button>
-      <button id="menuShareGroupBtn" class="menu-item" type="button">📢 Guruh/kanalga yuborish matni</button>
-      <button id="menuExpandBtn" class="menu-item" type="button">🖥️ Oynani kattalashtirish</button>
+      <button id="menuCopyBtn" class="menu-item" type="button">Telegram taklif silka</button>
+      <button id="menuCopyWebBtn" class="menu-item" type="button">Kompyuterdan kirish linki</button>
+      <button id="menuShareGroupBtn" class="menu-item" type="button">Guruh/kanalga yuborish matni</button>
+      <button id="menuExpandBtn" class="menu-item" type="button">Oynani kattalashtirish</button>
       <div class="menu-divider staff-only"></div>
-      <button id="menuEndRoomBtn" class="menu-item end-room-item staff-only" type="button">🛑 Chatni barcha uchun tugatish</button>
+      <button id="menuEndRoomBtn" class="menu-item end-room-item staff-only" type="button">Chatni barcha uchun tugatish</button>
     </div>
   </div>
 
   <div id="recBanner">
     <span class="rec-dot" id="recDot"></span>
-    <span id="recStatusText">Ovoz yozilmoqda: <b id="recTimer">00:00</b></span>
-    <a id="recDownloadLink" class="download-link-btn" style="display:none;" download>⬇️ Yuklab olish</a>
+    <span id="recStatusText">Yozilmoqda: <b id="recTimer">00:00</b></span>
+    <a id="recDownloadLink" class="download-link-btn" style="display:none;" download>Yuklab olish</a>
   </div>
 
   <div id="teacherPanel">
     <div class="teacher-panel-head">
-      <span>👑 O‘qituvchi / Admin boshqaruvi</span>
+      <span>O‘qituvchi / Admin boshqaruvi</span>
       <span id="queueSummary" style="color:var(--muted);font-size:12px;">Navbat: 0</span>
     </div>
     <div class="teacher-actions">
-      <button id="callNextBtn" class="mini-btn" type="button">🎤 Navbatdagiga gapirish ruxsati</button>
-      <button id="clearHandsBtn" class="mini-btn" type="button">🧹 Qo‘llarni tushirish</button>
-      <button id="panelEndRoomBtn" class="mini-btn danger" type="button">🛑 Chatni tugatish</button>
+      <button id="callNextBtn" class="mini-btn" type="button">Navbatdagiga gapirish ruxsati</button>
+      <button id="clearHandsBtn" class="mini-btn" type="button">Qo‘llarni tushirish</button>
+      <button id="panelEndRoomBtn" class="mini-btn danger" type="button">Chatni tugatish</button>
     </div>
   </div>
 
@@ -915,12 +898,9 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : 
 if (tg) { tg.ready(); tg.expand(); }
 
 const $ = (id) => document.getElementById(id);
-const encoder = new TextEncoder();
-const decoder = new TextDecoder();
-
+const urlParams = new URLSearchParams(window.location.search);
 const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
 const tgUserId = user && user.id != null ? String(user.id) : "";
-const urlParams = new URLSearchParams(window.location.search);
 
 const savedPhoto = localStorage.getItem("vc_photo_url") || "";
 const rawPhotoUrl = (user && user.photo_url) || urlParams.get("photo") || savedPhoto || "";
@@ -928,7 +908,7 @@ const myPhotoUrl = /^https?:\/\//i.test(rawPhotoUrl) ? rawPhotoUrl : "";
 if (myPhotoUrl) { try { localStorage.setItem("vc_photo_url", myPhotoUrl); } catch {} }
 
 const isWhitelistedOwner = ALLOWED_OWNER_IDS.includes(tgUserId);
-$("roleHintBox").textContent = isWhitelistedOwner ? "👑 Holat: Owner" : "🎓 Holat: O‘quvchi (mikrofon ruxsat bilan)";
+$("roleHintBox").textContent = isWhitelistedOwner ? "Holat: Owner" : "Holat: O‘quvchi (mikrofon ruxsat bilan)";
 
 if (user && user.first_name) {
   const full = [user.first_name, user.last_name].filter(Boolean).join(" ").trim();
@@ -948,7 +928,6 @@ let camEnabled = false;
 let camFacingMode = "user";
 let screenEnabled = false;
 let currentRoomName = "";
-let isEndingRoom = false;
 
 const ownerIdentities = new Set();
 const adminsSet = new Set();
@@ -961,20 +940,61 @@ let panelForceOpen = false;
 let activeSheetPid = null;
 
 let bannerTimer = null;
-let mediaRecorder = null;
-let recordedChunks = [];
-let recSeconds = 0;
 let recInterval = null;
-let audioCtx = null;
-let audioDest = null;
-const connectedAudioSources = new Map();
-let lastAudioObjectUrl = null;
+let recSeconds = 0;
 
+// Ekran yozish (ovoz bilan) holati
 let screenRecorder = null;
 let screenChunks = [];
 let screenCaptureStream = null;
-let screenRecSeconds = 0;
-let screenRecInterval = null;
+let screenMicStream = null;
+let screenAudioCtx = null;
+let lastScreenUrl = null;
+
+// Tugma bosilganda chiqadigan UI ovozi (Web Audio API)
+let uiAudioCtx = null;
+function playUiSound(kind = "click") {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
+    if (uiAudioCtx.state === "suspended") uiAudioCtx.resume();
+
+    const now = uiAudioCtx.currentTime;
+    const osc = uiAudioCtx.createOscillator();
+    const gain = uiAudioCtx.createGain();
+
+    if (kind === "start") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.14);
+    } else if (kind === "stop") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(780, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.16);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(640, now);
+    }
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+    osc.connect(gain);
+    gain.connect(uiAudioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.19);
+  } catch {}
+}
+
+// Barcha tugmalarga bosilganda ovoz
+document.addEventListener("pointerdown", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn || btn.disabled) return;
+  if (btn.id === "menuScreenRecBtn") return; // start/stop o'zining signalini chaladi
+  playUiSound("click");
+}, { passive: true });
 
 const SVG_MIC_ON = '<path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>';
 const SVG_MIC_OFF = '<path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z"/>';
@@ -988,6 +1008,10 @@ const isLocalOwner = () => !!(isWhitelistedOwner || (getLocalId() && isOwnerIden
 const isLocalStaff = () => !!(isLocalOwner() || (getLocalId() && isAdminIdentity(getLocalId())));
 const canLocalSpeak = () => isLocalStaff() || !!(getLocalId() && speakAllowedMap.get(getLocalId()));
 
+function formatTimer(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+
 function showTempBanner(text, isInfo = true, durationMs = 3500) {
   const banner = $("recBanner");
   $("recDot").style.display = "none";
@@ -996,12 +1020,8 @@ function showTempBanner(text, isInfo = true, durationMs = 3500) {
   banner.className = isInfo ? "active info-banner" : "active";
   clearTimeout(bannerTimer);
   bannerTimer = setTimeout(() => {
-    if (!mediaRecorder && !screenRecorder) banner.className = "";
+    if (!screenRecorder) banner.className = "";
   }, durationMs);
-}
-
-function formatTimer(sec) {
-  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 }
 
 function getInitials(fullName) {
@@ -1026,6 +1046,15 @@ function renderAvatarContent(el, name, photoUrl) {
 function updateParticipantCount() {
   const total = room ? 1 + (room.remoteParticipants ? room.remoteParticipants.size : 0) : 1;
   $("participantCount").textContent = total + (total === 1 ? " participant" : " participants");
+}
+
+function refreshStaffVisibility() {
+  const staff = isLocalStaff();
+  document.querySelectorAll(".staff-only").forEach((el) => {
+    el.style.display = staff ? "" : "none";
+  });
+  if (!staff) panelForceOpen = false;
+  refreshTeacherPanel();
 }
 
 function refreshControlButtons() {
@@ -1053,28 +1082,23 @@ function syncStageDockVisibility() {
   $("stageDock").classList.toggle("has-shares", $("stageDock").children.length > 0);
 }
 
-function attachScreenShare(key, displayName, track) {
-  const dock = $("stageDock");
-  let card = document.getElementById("scr-" + key);
-  if (!card) {
-    card = document.createElement("div");
-    card.id = "scr-" + key;
-    card.className = "screen-card";
-    card.innerHTML = `<video autoplay playsinline muted></video><div class="screen-badge"><span class="screen-live-dot"></span><span>🖥️ ${displayName} ekran ulashmoqda</span></div>`;
-    const vid = card.querySelector("video");
-    card.onclick = () => openVideoLightbox(vid, `${displayName} — Ekran`);
-    dock.prepend(card);
-  }
-  const vid = card.querySelector("video");
-  track.attach(vid);
-  syncStageDockVisibility();
+function openVideoLightbox(videoEl, title) {
+  if (!videoEl || !videoEl.srcObject) return;
+  const stage = $("lightboxStage");
+  stage.innerHTML = "";
+  const copy = document.createElement("video");
+  copy.autoplay = true;
+  copy.playsInline = true;
+  copy.muted = true;
+  copy.srcObject = videoEl.srcObject;
+  stage.appendChild(copy);
+  $("lightboxTitle").textContent = title || "Video";
+  $("videoLightbox").classList.add("open");
 }
 
-function detachScreenShare(key, track) {
-  const card = document.getElementById("scr-" + key);
-  if (track) track.detach().forEach((el) => el.remove());
-  if (card) card.remove();
-  syncStageDockVisibility();
+function closeVideoLightbox() {
+  $("videoLightbox").classList.remove("open");
+  $("lightboxStage").innerHTML = "";
 }
 
 function ensureTile(pid, displayName, photoUrl = "") {
@@ -1115,8 +1139,6 @@ function removeTile(pid) {
   document.getElementById("scr-" + pid)?.remove();
   syncStageDockVisibility();
   handQueue = handQueue.filter((x) => x !== pid);
-  const src = connectedAudioSources.get(pid);
-  if (src) { try { src.disconnect(); } catch {} connectedAudioSources.delete(pid); }
 }
 
 function refreshTeacherPanel() {
@@ -1135,502 +1157,349 @@ function refreshAllBadges() {
     tile.classList.toggle("hand-raised", raised && tile.classList.contains("video-off"));
     const badgeWrap = tile.querySelector(".badge-slot");
     if (badgeWrap) {
-      let html = isOwnerTile ? '<span class="owner-badge">👑 Owner</span>' : (isAdminTile ? '<span class="role-badge">🛡️ Admin</span>' : '<span class="role-badge">O‘quvchi</span>');
-      if (canSpeakTile && !isOwnerTile) html += '<span class="role-badge">🎤 Ruxsat</span>';
-      if (raised) html += '<span class="hand-badge">✋ #' + (qIdx + 1) + "</span>";
+      let html = isOwnerTile
+        ? '<span class="owner-badge">Owner</span>'
+        : (isAdminTile ? '<span class="role-badge">Admin</span>' : '<span class="role-badge">O‘quvchi</span>');
+      if (canSpeakTile && !isOwnerTile) html += '<span class="role-badge">Mikrofon ruxsati</span>';
+      if (raised) html += `<span class="hand-badge">✋ #${qIdx + 1}</span>`;
       badgeWrap.innerHTML = html;
     }
-    const st = tile.querySelector(".status-text");
-    if (st && !tile.classList.contains("speaking")) {
-      st.textContent = `${isOwnerTile ? "Owner" : (isAdminTile ? "Admin" : "O‘quvchi")} • ${canSpeakTile ? "gapirish mumkin" : "ruxsat kutilmoqda"}`;
+    const statusEl = tile.querySelector(".status-text");
+    if (statusEl) {
+      statusEl.textContent = raised ? `Qo‘l ko‘targan (navbat #${qIdx + 1})` : (canSpeakTile ? "Gapira oladi" : "Tinglovchi");
     }
   });
-}
-
-function applyStaffVisibility() {
-  const ok = isLocalStaff();
-  document.querySelectorAll(".staff-only").forEach((el) => { el.style.display = ok ? "" : "none"; });
-  if (!ok) panelForceOpen = false;
   refreshTeacherPanel();
 }
 
-function broadcastData(obj) {
-  if (!room || !room.localParticipant) return;
-  try { room.localParticipant.publishData(encoder.encode(JSON.stringify(obj)), { reliable: true }); } catch {}
-}
-
-function broadcastState(extra = {}) {
-  const lid = getLocalId();
-  const photosObj = {};
-  participantPhotoMap.forEach((v, k) => { photosObj[k] = v; });
-  if (lid && myPhotoUrl) photosObj[lid] = myPhotoUrl;
-  broadcastData({
-    type: "ROOM_SYNC",
-    sender: lid,
-    admins: isLocalOwner() ? Array.from(adminsSet) : undefined,
-    speakAllowed: isLocalStaff() ? Array.from(speakAllowedMap.entries()).filter(([, v]) => v).map(([k]) => k) : undefined,
-    queue: handQueue.slice(),
-    photos: photosObj,
-    ...extra
-  });
-}
-
-async function endRoomForEveryone() {
-  if (!isLocalStaff() || !room || isEndingRoom) return;
-  isEndingRoom = true;
-  broadcastData({ type: "ROOM_END", sender: getLocalId() });
-  showTempBanner("🛑 Chat barcha uchun tugatildi...", false, 2000);
-  await new Promise((r) => setTimeout(r, 350));
-  await cleanupAndReturnToJoin();
-}
-
-async function cleanupAndReturnToJoin() {
-  if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop();
-  if (screenRecorder && screenRecorder.state === "recording") screenRecorder.stop();
-  if (room) { try { await room.disconnect(); } catch {} }
-  room = null;
-  micEnabled = false; camEnabled = false; screenEnabled = false;
-  myHandRaised = false; handQueue = []; isEndingRoom = false;
-  $("stageDock").innerHTML = "";
-  syncStageDockVisibility();
-  $("grid").innerHTML = "";
-  $("call").style.display = "none";
-  $("join").style.display = "flex";
-  $("joinBtn").disabled = false;
-  $("status").textContent = "Chat yakunlandi.";
-}
-
-function openVideoLightbox(videoEl, titleText) {
-  if (!videoEl || !videoEl.srcObject) return;
-  const stage = $("lightboxStage");
-  stage.innerHTML = "";
-  const big = document.createElement("video");
-  big.srcObject = videoEl.srcObject;
-  big.autoplay = true; big.muted = true; big.playsInline = true;
-  big.onclick = closeVideoLightbox;
-  stage.appendChild(big);
-  $("lightboxTitle").textContent = titleText || "Ulashilgan ekran";
-  $("videoLightbox").classList.add("open");
-}
-function closeVideoLightbox() { $("videoLightbox").classList.remove("open"); $("lightboxStage").innerHTML = ""; }
-$("lightboxCloseBtn").onclick = closeVideoLightbox;
-
-function closeProfileSheet() { activeSheetPid = null; $("profileSheetBackdrop").classList.remove("open"); }
-$("closeSheetBtn").onclick = closeProfileSheet;
-$("profileSheetBackdrop").onclick = closeProfileSheet;
-
 function openProfileSheet(pid) {
-  const tile = document.getElementById("t-" + pid);
-  if (!tile) return;
-  const displayName = tile.querySelector(".tile-name")?.textContent || pid;
-  const localId = getLocalId();
-  const amOwner = isLocalOwner();
-  const amStaff = isLocalStaff();
-  const isTargetOwner = isOwnerIdentity(pid);
-  const isTargetAdmin = adminsSet.has(pid);
-  const isTargetSpeakAllowed = !!speakAllowedMap.get(pid);
   activeSheetPid = pid;
-  $("sheetUserName").textContent = displayName;
-  $("sheetUserRole").textContent = (isTargetOwner ? "👑 Owner" : (isTargetAdmin ? "🛡️ Admin" : "🎓 O‘quvchi")) + (pid === localId ? " (Siz)" : "");
+  const name = participantNamesMap.get(pid) || pid;
+  const isOwnerTile = isOwnerIdentity(pid);
+  const isAdminTile = !isOwnerTile && adminsSet.has(pid);
+  const canSpeakTile = isOwnerTile || isAdminTile || !!speakAllowedMap.get(pid);
+
+  $("sheetUserName").textContent = name;
+  $("sheetUserRole").textContent = isOwnerTile ? "Owner" : (isAdminTile ? "Admin" : (canSpeakTile ? "O‘quvchi (ruxsatli)" : "O‘quvchi"));
+
   const container = $("sheetActionsContainer");
   container.innerHTML = "";
-  if (!amStaff) {
-    container.innerHTML = '<div style="color:var(--muted);font-size:13px;">Boshqaruv amallari faqat Owner va Adminlar uchun ochiq.</div>';
-    $("profileSheetBackdrop").classList.add("open");
-    return;
-  }
-  const speakBtn = document.createElement("button");
-  speakBtn.type = "button";
-  speakBtn.className = "sheet-action-btn allow-speak";
-  speakBtn.innerHTML = isTargetSpeakAllowed ? "<span>🔇 Gapirish ruxsatini olish</span><span>✓</span>" : "<span>🎤 Gapirishga ruxsat berish</span><span>→</span>";
-  speakBtn.onclick = async () => {
-    const nextAllow = !isTargetSpeakAllowed;
-    speakAllowedMap.set(pid, nextAllow);
-    handQueue = handQueue.filter((x) => x !== pid);
-    if (pid === localId) myHandRaised = false;
-    if (pid === localId && room) {
-      micEnabled = nextAllow;
-      await room.localParticipant.setMicrophoneEnabled(nextAllow);
-      setTileMicState(localId, !nextAllow);
-      refreshControlButtons();
-    }
-    refreshAllBadges(); refreshTeacherPanel();
-    broadcastState({ speakTargetIdentity: pid, allowSpeak: nextAllow });
-    closeProfileSheet();
-  };
-  container.appendChild(speakBtn);
 
-  if (amOwner && !isTargetOwner && pid !== localId) {
-    const adminBtn = document.createElement("button");
-    adminBtn.type = "button";
-    adminBtn.className = "sheet-action-btn admin-btn";
-    adminBtn.innerHTML = isTargetAdmin ? "<span>🛡️ Adminlikni olish</span><span>−</span>" : "<span>👑 Admin tayinlash</span><span>+</span>";
-    adminBtn.onclick = () => {
-      const nextAdmin = !isTargetAdmin;
-      if (nextAdmin) adminsSet.add(pid); else adminsSet.delete(pid);
-      refreshAllBadges(); refreshTeacherPanel(); applyStaffVisibility(); broadcastState(); closeProfileSheet();
+  if (isLocalStaff() && pid !== getLocalId() && !isOwnerTile) {
+    const speakBtn = document.createElement("button");
+    speakBtn.type = "button";
+    speakBtn.className = "sheet-action-btn";
+    speakBtn.textContent = canSpeakTile ? "Mikrofon ruxsatini olish" : "Mikrofon ruxsati berish";
+    speakBtn.onclick = () => {
+      speakAllowedMap.set(pid, !canSpeakTile);
+      refreshAllBadges();
+      closeProfileSheet();
     };
-    container.appendChild(adminBtn);
+    container.appendChild(speakBtn);
+
+    if (isLocalOwner()) {
+      const adminBtn = document.createElement("button");
+      adminBtn.type = "button";
+      adminBtn.className = "sheet-action-btn";
+      adminBtn.textContent = isAdminTile ? "Adminlikdan olish" : "Admin tayinlash";
+      adminBtn.onclick = () => {
+        if (isAdminTile) adminsSet.delete(pid);
+        else adminsSet.add(pid);
+        refreshAllBadges();
+        refreshStaffVisibility();
+        closeProfileSheet();
+      };
+      container.appendChild(adminBtn);
+    }
   }
+
+  if (!container.children.length) {
+    const info = document.createElement("div");
+    info.className = "profile-sheet-sub";
+    info.textContent = "Bu ishtirokchi uchun qo‘shimcha amal yo‘q.";
+    container.appendChild(info);
+  }
+
   $("profileSheetBackdrop").classList.add("open");
 }
 
-function attachMediaStreamToRecorder(track) {
-  if (!track) return;
-  try {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new Ctx();
-      audioDest = audioCtx.createMediaStreamDestination();
-    }
-    const src = audioCtx.createMediaStreamSource(new MediaStream([track]));
-    src.connect(audioDest);
-    connectedAudioSources.set(track.id, src);
-  } catch {}
+function closeProfileSheet() {
+  $("profileSheetBackdrop").classList.remove("open");
+  activeSheetPid = null;
 }
 
-function toggleAudioRecording() {
-  if (!isLocalStaff()) return;
-  if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); return; }
-  if (!audioDest) { const Ctx = window.AudioContext || window.webkitAudioContext; audioCtx = new Ctx(); audioDest = audioCtx.createMediaStreamDestination(); }
-  recordedChunks = [];
-  mediaRecorder = new MediaRecorder(audioDest.stream);
-  mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
-  mediaRecorder.onstop = () => {
-    clearInterval(recInterval); recInterval = null; recSeconds = 0;
-    const blob = new Blob(recordedChunks, { type: "audio/webm" });
-    if (lastAudioObjectUrl) URL.revokeObjectURL(lastAudioObjectUrl);
-    lastAudioObjectUrl = URL.createObjectURL(blob);
-    const link = $("recDownloadLink");
-    link.href = lastAudioObjectUrl;
-    link.download = `dars-${currentRoomName || "audio"}.webm`;
-    link.style.display = "inline-block";
-    $("recDot").style.display = "none";
-    $("recStatusText").textContent = "Ovoz yozuvi tayyor:";
-    $("recBanner").className = "active info-banner";
-    $("menuRecBtn").textContent = "⏺️ Darsni yozishni boshlash";
-    mediaRecorder = null;
-  };
-  mediaRecorder.start(); recSeconds = 0;
-  $("recDot").style.display = "inline-block";
-  $("recDownloadLink").style.display = "none";
-  $("recStatusText").innerHTML = 'Ovoz yozilmoqda: <b id="recTimer">00:00</b>';
-  $("recBanner").className = "active";
-  $("menuRecBtn").textContent = "⏹️ Ovoz yozishni to‘xtatish";
-  recInterval = setInterval(() => { recSeconds += 1; const t = $("recTimer"); if (t) t.textContent = formatTimer(recSeconds); }, 1000);
-}
-
-async function toggleScreenRecording() {
-  if (!isLocalStaff()) return;
-  if (screenRecorder && screenRecorder.state === "recording") { screenRecorder.stop(); return; }
-  try {
-    screenCaptureStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
-    screenChunks = [];
-    screenRecorder = new MediaRecorder(screenCaptureStream);
-    screenRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) screenChunks.push(e.data); };
-    screenRecorder.onstop = () => {
-      clearInterval(screenRecInterval); screenRecInterval = null;
-      screenCaptureStream?.getTracks().forEach((t) => t.stop());
-      screenCaptureStream = null;
-      const blob = new Blob(screenChunks, { type: "video/webm" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `ekran-${currentRoomName || "record"}.webm`; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-      $("menuScreenRecBtn").textContent = "🖥️ Ekran yozishni boshlash";
-      screenRecorder = null;
-    };
-    screenRecorder.start();
-    $("menuScreenRecBtn").textContent = "⏹️ Ekran yozishni to‘xtatish";
-    screenRecInterval = setInterval(() => { screenRecSeconds += 1; }, 1000);
-  } catch {}
-}
-
-async function fetchLiveKitToken(roomName, participantName) {
-  const candidates = Array.from(new Set([
-    TOKEN_ENDPOINT,
-    "/token",
-    "/api/token",
-    "/api/livekit-token",
-    "/livekit/token"
-  ].filter(Boolean)));
-
-  let lastError = "Token olishda xatolik: 404";
-  const bodyObj = {
-    room: roomName,
-    roomName,
-    name: participantName,
-    identity: tgUserId || participantName,
-    tgUserId,
-    initData: tg ? tg.initData : ""
-  };
-
-  for (const endpoint of candidates) {
-    try {
-      let res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bodyObj)
-      });
-
-      if (res.status === 405 || res.status === 404) {
-        const q = new URLSearchParams({
-          room: roomName,
-          name: participantName,
-          identity: tgUserId || participantName,
-          tgUserId
-        });
-        const getRes = await fetch(`${endpoint}?${q.toString()}`);
-        if (getRes.ok) res = getRes;
-      }
-
-      if (!res.ok) {
-        lastError = `Token olishda xatolik: ${res.status} (${endpoint})`;
-        continue;
-      }
-
-      const data = await res.json();
-      const token = data.token || data.accessToken || data.jwt;
-      const url = data.url || data.wsUrl || data.livekitUrl || LIVEKIT_URL;
-      if (!token) {
-        lastError = "Serverdan token qaytmadi";
-        continue;
-      }
-      if (!url) {
-        lastError = "LiveKit URL topilmadi";
-        continue;
-      }
-      return { token, url };
-    } catch (e) {
-      lastError = e?.message || "Tarmoq xatoligi";
-    }
+// Ekran yozish: getDisplayMedia + mikrofon + xona audio treklarini bitta streamga ulash
+async function startScreenRecordingWithVoice() {
+  if (screenRecorder && screenRecorder.state === "recording") {
+    stopScreenRecording();
+    return;
   }
-  throw new Error(lastError);
-}
 
-function bindRoomEvents(lkRoom) {
-  const { RoomEvent, Track } = window.LivekitClient;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+    showTempBanner("Bu qurilmada ekran yozish qo‘llab-quvvatlanmaydi", false, 4000);
+    return;
+  }
 
-  lkRoom.on(RoomEvent.ParticipantConnected, (p) => {
-    ensureTile(p.identity, p.name || p.identity);
-    updateParticipantCount(); refreshAllBadges();
-    if (isLocalStaff()) broadcastState();
-  });
+  try {
+    playUiSound("start");
 
-  lkRoom.on(RoomEvent.ParticipantDisconnected, (p) => {
-    removeTile(p.identity);
-    updateParticipantCount(); refreshAllBadges(); refreshTeacherPanel();
-  });
-
-  lkRoom.on(RoomEvent.TrackSubscribed, (track, pub, participant) => {
-    const pid = participant.identity;
-    const name = participant.name || pid;
-    const tile = ensureTile(pid, name);
-    if (track.kind === Track.Kind.Video) {
-      if (pub.source === Track.Source.ScreenShare) {
-        attachScreenShare(pid, name, track);
-      } else {
-        const vid = tile.querySelector("video");
-        track.attach(vid);
-        vid.classList.toggle("cam-natural", camFacingMode === "environment");
-        tile.classList.remove("video-off"); tile.classList.add("has-video");
-      }
-    } else if (track.kind === Track.Kind.Audio) {
-      const el = track.attach(); el.autoplay = true; document.body.appendChild(el);
-      attachMediaStreamToRecorder(track.mediaStreamTrack);
-      setTileMicState(pid, false);
-    }
-  });
-
-  lkRoom.on(RoomEvent.TrackUnsubscribed, (track, pub, participant) => {
-    const pid = participant.identity;
-    if (pub.source === Track.Source.ScreenShare) { detachScreenShare(pid, track); return; }
-    const tile = document.getElementById("t-" + pid);
-    track.detach().forEach((el) => el.remove());
-    if (track.kind === Track.Kind.Video && tile) { tile.classList.remove("has-video"); tile.classList.add("video-off"); }
-    else if (track.kind === Track.Kind.Audio) setTileMicState(pid, true);
-  });
-
-  lkRoom.on(RoomEvent.ActiveSpeakersChanged, (speakers) => {
-    const ids = new Set(speakers.map((s) => s.identity));
-    document.querySelectorAll(".tile").forEach((tile) => {
-      const pid = tile.id.replace(/^t-/, "");
-      tile.classList.toggle("speaking", ids.has(pid));
+    screenCaptureStream = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: 30 },
+      audio: true
     });
-    refreshAllBadges();
-  });
 
-  lkRoom.on(RoomEvent.DataReceived, (payload, participant) => {
-    let msg = null;
-    try { msg = JSON.parse(decoder.decode(payload)); } catch { return; }
-    if (!msg) return;
-    const senderId = participant ? participant.identity : (msg.sender || "");
-
-    if (msg.type === "ROOM_END" && isAdminIdentity(senderId)) {
-      cleanupAndReturnToJoin();
-      return;
-    }
-    if (msg.type !== "ROOM_SYNC") return;
-
-    if (isOwnerIdentity(senderId) && Array.isArray(msg.admins)) {
-      adminsSet.clear(); msg.admins.forEach((id) => adminsSet.add(id));
-    }
-    if (isAdminIdentity(senderId) && Array.isArray(msg.speakAllowed)) {
-      speakAllowedMap.clear(); msg.speakAllowed.forEach((id) => speakAllowedMap.set(id, true));
-    }
-    if (Array.isArray(msg.queue)) handQueue = msg.queue.slice();
-    if (msg.photos && typeof msg.photos === "object") {
-      Object.entries(msg.photos).forEach(([k, v]) => {
-        if (typeof v === "string" && /^https?:\/\//i.test(v)) {
-          participantPhotoMap.set(k, v);
-          const tile = document.getElementById("t-" + k);
-          if (tile) renderAvatarContent(tile.querySelector(".avatar-circle"), tile.querySelector(".tile-name")?.textContent || k, v);
+    // Foydalanuvchi mikrofonini olish (sizning ovozingiz yozilishi uchun)
+    let micTrack = null;
+    if (room && room.localParticipant) {
+      for (const pub of room.localParticipant.audioTrackPublications.values()) {
+        if (pub.track && pub.track.mediaStreamTrack) {
+          micTrack = pub.track.mediaStreamTrack;
+          break;
         }
+      }
+    }
+
+    if (micTrack) {
+      screenMicStream = new MediaStream([micTrack]);
+    } else {
+      screenMicStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
       });
     }
-    const lid = getLocalId();
-    if (msg.speakTargetIdentity === lid && typeof msg.allowSpeak === "boolean") {
-      speakAllowedMap.set(lid, msg.allowSpeak);
-      if (!msg.allowSpeak && micEnabled) {
-        micEnabled = false;
-        lkRoom.localParticipant.setMicrophoneEnabled(false).catch(() => {});
-        setTileMicState(lid, true);
-        showTempBanner("🔇 O‘qituvchi mikrofonni o‘chirdi");
-      } else if (msg.allowSpeak) showTempBanner("🎤 Sizga gapirishga ruxsat berildi!");
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    screenAudioCtx = new AudioCtx();
+    const dest = screenAudioCtx.createMediaStreamDestination();
+
+    // 1) Tizim / tab audio (agar bor bo'lsa)
+    if (screenCaptureStream.getAudioTracks().length > 0) {
+      const sysSrc = screenAudioCtx.createMediaStreamSource(new MediaStream(screenCaptureStream.getAudioTracks()));
+      sysSrc.connect(dest);
     }
-    applyStaffVisibility(); refreshAllBadges(); refreshControlButtons();
-  });
+
+    // 2) Sizning mikrofoningiz
+    const micSrc = screenAudioCtx.createMediaStreamSource(screenMicStream);
+    micSrc.connect(dest);
+
+    // 3) Xonadagi boshqa ishtirokchilarning audio elementlari
+    document.querySelectorAll("audio").forEach((audioEl) => {
+      if (audioEl.srcObject instanceof MediaStream && audioEl.srcObject.getAudioTracks().length > 0) {
+        try {
+          const remoteSrc = screenAudioCtx.createMediaStreamSource(audioEl.srcObject);
+          remoteSrc.connect(dest);
+        } catch {}
+      }
+    });
+
+    const mixedStream = new MediaStream([
+      ...screenCaptureStream.getVideoTracks(),
+      ...dest.stream.getAudioTracks()
+    ]);
+
+    const mimeType = [
+      "video/webm;codecs=vp9,opus",
+      "video/webm;codecs=vp8,opus",
+      "video/webm",
+      "video/mp4"
+    ].find((t) => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) || "";
+
+    screenChunks = [];
+    screenRecorder = new MediaRecorder(mixedStream, mimeType ? { mimeType } : undefined);
+
+    screenRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) screenChunks.push(ev.data);
+    };
+
+    screenRecorder.onstop = () => {
+      const blobType = screenRecorder.mimeType || "video/webm";
+      const blob = new Blob(screenChunks, { type: blobType });
+      if (lastScreenUrl) URL.revokeObjectURL(lastScreenUrl);
+      lastScreenUrl = URL.createObjectURL(blob);
+
+      const ext = blobType.includes("mp4") ? "mp4" : "webm";
+      const link = $("recDownloadLink");
+      link.href = lastScreenUrl;
+      link.download = `dars-ekran-${Date.now()}.${ext}`;
+      link.style.display = "inline-block";
+
+      clearInterval(recInterval);
+      recInterval = null;
+      $("recDot").style.display = "none";
+      $("recStatusText").textContent = "Ekran yozuvi tayyor:";
+      $("recBanner").className = "active info-banner";
+      $("menuScreenRecBtn").textContent = "Ekran yozishni boshlash (ovoz bilan)";
+    };
+
+    // Foydalanuvchi brauzerdan "Stop sharing" bossa
+    screenCaptureStream.getVideoTracks()[0].addEventListener("ended", () => {
+      stopScreenRecording();
+    }, { once: true });
+
+    screenRecorder.start(1000);
+    recSeconds = 0;
+    $("recTimer").textContent = "00:00";
+    $("recDot").style.display = "inline-block";
+    $("recDownloadLink").style.display = "none";
+    $("recStatusText").innerHTML = 'Ekran + ovoz yozilmoqda: <b id="recTimer">00:00</b>';
+    $("recBanner").className = "active";
+    $("menuScreenRecBtn").textContent = "Ekran yozishni to‘xtatish";
+
+    clearInterval(recInterval);
+    recInterval = setInterval(() => {
+      recSeconds += 1;
+      const t = document.getElementById("recTimer");
+      if (t) t.textContent = formatTimer(recSeconds);
+    }, 1000);
+  } catch (err) {
+    cleanupScreenRecordingStreams();
+    showTempBanner("Ekran yozish bekor qilindi yoki ruxsat berilmadi", false, 3500);
+  }
 }
 
-$("joinBtn").onclick = async () => {
-  const fullName = $("name").value.trim() || "Ishtirokchi";
-  const roomName = $("room").value.trim() || "umumiy-dars";
-  $("status").textContent = "Ulanmoqda...";
-  $("joinBtn").disabled = true;
-  try {
-    const { Room } = window.LivekitClient;
-    const { token, url } = await fetchLiveKitToken(roomName, fullName);
-    room = new Room({ adaptiveStream: true, dynacast: true });
-    bindRoomEvents(room);
-    await room.connect(url, token);
-    currentRoomName = roomName;
-    const lid = getLocalId();
-    if (isWhitelistedOwner && lid) ownerIdentities.add(lid);
-    $("join").style.display = "none";
-    $("call").style.display = "flex";
-    $("roomTitle").textContent = roomName;
-    ensureTile(lid || fullName, fullName, myPhotoUrl);
-    room.remoteParticipants.forEach((p) => ensureTile(p.identity, p.name || p.identity));
-    updateParticipantCount(); applyStaffVisibility(); refreshAllBadges(); refreshControlButtons(); broadcastState();
-  } catch (err) {
-    $("status").textContent = err?.message || "Ulanishda xatolik";
-    $("joinBtn").disabled = false;
+function cleanupScreenRecordingStreams() {
+  if (screenCaptureStream) {
+    screenCaptureStream.getTracks().forEach((t) => t.stop());
+    screenCaptureStream = null;
   }
-};
-
-$("micBtn").onclick = async () => {
-  if (!room) return;
-  if (!canLocalSpeak()) { showTempBanner("✋ Avval qo‘l ko‘taring yoki ruxsat kuting"); return; }
-  micEnabled = !micEnabled;
-  await room.localParticipant.setMicrophoneEnabled(micEnabled);
-  setTileMicState(getLocalId(), !micEnabled);
-  refreshControlButtons();
-};
-
-$("camBtn").onclick = async () => {
-  if (!room) return;
-  camEnabled = !camEnabled;
-  await room.localParticipant.setCameraEnabled(camEnabled, { facingMode: camFacingMode });
-  const tile = document.getElementById("t-" + getLocalId());
-  if (tile) {
-    const vid = tile.querySelector("video");
-    if (camEnabled) {
-      const pub = Array.from(room.localParticipant.videoTrackPublications.values())[0];
-      if (pub?.videoTrack) pub.videoTrack.attach(vid);
-      vid.classList.toggle("cam-natural", camFacingMode === "environment");
-      tile.classList.remove("video-off"); tile.classList.add("has-video");
-    } else { vid.srcObject = null; tile.classList.remove("has-video"); tile.classList.add("video-off"); }
+  if (screenMicStream) {
+    screenMicStream.getTracks().forEach((t) => {
+      // LiveKit local trackni o'chirmaslik uchun faqat alohida olingan bo'lsa to'xtatamiz
+      if (!room || !room.localParticipant) t.stop();
+    });
+    screenMicStream = null;
   }
-  refreshControlButtons();
-};
-
-$("switchCamBtn").onclick = async () => {
-  camFacingMode = camFacingMode === "user" ? "environment" : "user";
-  if (room && camEnabled) {
-    await room.localParticipant.setCameraEnabled(false);
-    await room.localParticipant.setCameraEnabled(true, { facingMode: camFacingMode });
+  if (screenAudioCtx) {
+    screenAudioCtx.close().catch(() => {});
+    screenAudioCtx = null;
   }
-  refreshControlButtons();
+}
+
+function stopScreenRecording() {
+  playUiSound("stop");
+  if (screenRecorder && screenRecorder.state !== "inactive") {
+    try { screenRecorder.stop(); } catch {}
+  }
+  screenRecorder = null;
+  cleanupScreenRecordingStreams();
+}
+
+// UI hodisalari
+$("menuBtn").onclick = (e) => {
+  e.stopPropagation();
+  $("menuDropdown").classList.toggle("open");
 };
+document.addEventListener("click", () => $("menuDropdown").classList.remove("open"));
 
-$("screenBtn").onclick = async () => {
-  if (!room) return;
-  const { Track } = window.LivekitClient;
-  const next = !screenEnabled;
-  try {
-    await room.localParticipant.setScreenShareEnabled(next);
-    screenEnabled = next;
-    const lid = getLocalId();
-    const myName = participantNamesMap.get(lid) || "Siz";
-    if (next) {
-      const pub = room.localParticipant.getTrackPublication(Track.Source.ScreenShare);
-      if (pub?.videoTrack) attachScreenShare(lid, myName, pub.videoTrack);
-    } else {
-      detachScreenShare(lid, null);
-    }
-  } catch { screenEnabled = false; }
-  refreshControlButtons();
-};
-
-$("handBtn").onclick = () => {
-  const lid = getLocalId();
-  if (!lid) return;
-  myHandRaised = !myHandRaised;
-  handQueue = myHandRaised ? (handQueue.includes(lid) ? handQueue : [...handQueue, lid]) : handQueue.filter((x) => x !== lid);
-  refreshAllBadges(); refreshTeacherPanel(); refreshControlButtons(); broadcastState();
-};
-
-$("leaveBtn").onclick = cleanupAndReturnToJoin;
-$("menuEndRoomBtn").onclick = () => { $("menuDropdown").classList.remove("open"); endRoomForEveryone(); };
-$("panelEndRoomBtn").onclick = endRoomForEveryone;
-
-$("menuBtn").onclick = (e) => { e.stopPropagation(); $("menuDropdown").classList.toggle("open"); };
-document.addEventListener("click", (e) => {
-  if (!e.target.closest("#menuDropdown") && !e.target.closest("#menuBtn")) $("menuDropdown").classList.remove("open");
-});
-
-$("menuRecBtn").onclick = () => { $("menuDropdown").classList.remove("open"); toggleAudioRecording(); };
-$("menuScreenRecBtn").onclick = () => { $("menuDropdown").classList.remove("open"); toggleScreenRecording(); };
-$("menuTeacherPanelBtn").onclick = () => { $("menuDropdown").classList.remove("open"); panelForceOpen = !panelForceOpen; refreshTeacherPanel(); };
-
-const copyText = (text, msg) => { navigator.clipboard?.writeText(text).catch(() => {}); showTempBanner(msg); };
-$("menuCopyBtn").onclick = () => copyText(`https://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(currentRoomName || $("room").value.trim() || "umumiy-dars")}`, "🔗 Telegram taklif havolasi nusxalandi");
-$("menuCopyWebBtn").onclick = () => {
-  const u = new URL(window.location.href);
-  u.searchParams.set("room", encodeURIComponent(currentRoomName || $("room").value.trim() || "umumiy-dars"));
-  copyText(u.toString(), "💻 Veb havola nusxalandi");
-};
-$("menuShareGroupBtn").onclick = () => {
-  const rName = currentRoomName || $("room").value.trim() || "umumiy-dars";
-  copyText(`📚 Dars boshlandi: ${rName}\nKirish: https://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(rName)}`, "📢 Guruh matni nusxalandi");
-};
-$("expandBtn").onclick = $("menuExpandBtn").onclick = () => {
+$("menuScreenRecBtn").onclick = () => {
   $("menuDropdown").classList.remove("open");
-  if (tg?.requestFullscreen) tg.requestFullscreen();
-  else document.documentElement.requestFullscreen?.().catch(() => {});
+  startScreenRecordingWithVoice();
 };
 
-$("callNextBtn").onclick = () => {
-  if (!isLocalStaff() || !handQueue.length) return;
-  const nextPid = handQueue.shift();
-  speakAllowedMap.set(nextPid, true);
-  refreshAllBadges(); refreshTeacherPanel();
-  broadcastState({ speakTargetIdentity: nextPid, allowSpeak: true });
+$("menuTeacherPanelBtn").onclick = () => {
+  $("menuDropdown").classList.remove("open");
+  panelForceOpen = !panelForceOpen;
+  refreshTeacherPanel();
 };
 
 $("clearHandsBtn").onclick = () => {
-  if (!isLocalStaff()) return;
-  handQueue = []; myHandRaised = false;
-  refreshAllBadges(); refreshTeacherPanel(); refreshControlButtons(); broadcastState();
+  handQueue = [];
+  myHandRaised = false;
+  refreshControlButtons();
+  refreshAllBadges();
+};
+
+$("callNextBtn").onclick = () => {
+  const nextPid = handQueue.shift();
+  if (!nextPid) {
+    showTempBanner("Navbatda hech kim yo‘q", true, 2200);
+    return;
+  }
+  speakAllowedMap.set(nextPid, true);
+  refreshAllBadges();
+  showTempBanner(`${participantNamesMap.get(nextPid) || nextPid} ga ruxsat berildi`, true, 2600);
+};
+
+$("handBtn").onclick = () => {
+  myHandRaised = !myHandRaised;
+  const localId = getLocalId() || "me";
+  if (myHandRaised) {
+    if (!handQueue.includes(localId)) handQueue.push(localId);
+  } else {
+    handQueue = handQueue.filter((x) => x !== localId);
+  }
+  refreshControlButtons();
+  refreshAllBadges();
+};
+
+$("closeSheetBtn").onclick = closeProfileSheet;
+$("profileSheetBackdrop").onclick = closeProfileSheet;
+$("lightboxCloseBtn").onclick = closeVideoLightbox;
+$("videoLightbox").onclick = closeVideoLightbox;
+
+$("menuCopyBtn").onclick = async () => {
+  const link = `https://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(currentRoomName || $("room").value.trim())}`;
+  try { await navigator.clipboard.writeText(link); } catch {}
+  showTempBanner("Telegram taklif havolasi nusxalandi", true, 2500);
+};
+
+$("menuCopyWebBtn").onclick = async () => {
+  const link = `${location.origin}${location.pathname}?room=${encodeURIComponent(currentRoomName || $("room").value.trim())}`;
+  try { await navigator.clipboard.writeText(link); } catch {}
+  showTempBanner("Kompyuter havolasi nusxalandi", true, 2500);
+};
+
+$("menuShareGroupBtn").onclick = async () => {
+  const rName = currentRoomName || $("room").value.trim() || "Dars";
+  const text = `Darsga qo‘shiling: ${rName}\nhttps://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(rName)}`;
+  try { await navigator.clipboard.writeText(text); } catch {}
+  showTempBanner("Guruh matni nusxalandi", true, 2500);
+};
+
+$("expandBtn").onclick = () => {
+  if (tg && tg.requestFullscreen) {
+    try { tg.requestFullscreen(); return; } catch {}
+  }
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else if (document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+};
+$("menuExpandBtn").onclick = () => $("expandBtn").click();
+
+$("joinBtn").onclick = async () => {
+  const name = $("name").value.trim();
+  const roomName = $("room").value.trim();
+  if (!name || !roomName) {
+    $("status").textContent = "Ism va xona nomini kiriting.";
+    return;
+  }
+
+  $("joinBtn").disabled = true;
+  $("status").textContent = "Ulanmoqda...";
+  currentRoomName = roomName;
+  $("roomTitle").textContent = roomName;
+
+  const localId = tgUserId || ("user_" + Math.random().toString(36).slice(2, 8));
+  if (isWhitelistedOwner) ownerIdentities.add(localId);
+
+  room = { localParticipant: { identity: localId, audioTrackPublications: new Map() }, remoteParticipants: new Map() };
+  ensureTile(localId, name, myPhotoUrl);
+  updateParticipantCount();
+  refreshStaffVisibility();
+  refreshAllBadges();
+  refreshControlButtons();
+
+  $("join").style.display = "none";
+  $("call").style.display = "flex";
+  $("status").textContent = "";
+};
+
+$("leaveBtn").onclick = () => {
+  stopScreenRecording();
+  $("call").style.display = "none";
+  $("join").style.display = "flex";
+  $("joinBtn").disabled = false;
 };
 </script>
 </body>
